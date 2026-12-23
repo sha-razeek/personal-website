@@ -1,0 +1,223 @@
+---
+import '../styles/next.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  activeNav?: 'index' | 'about' | 'projects' | 'articles' | 'favorites' | 'gear' | 'wallpapers';
+  hideFooter?: boolean;
+}
+
+const {
+  title,
+  description = 'Sha Razeek — Designer, developer, and hypermedia specialist.',
+  activeNav,
+  hideFooter = false,
+} = Astro.props;
+
+const navLinks = [
+  { key: 'index', href: '/next', label: 'Home' },
+  { key: 'about', href: '/next/about', label: 'About' },
+  { key: 'projects', href: '/next/projects', label: 'Projects' },
+  { key: 'articles', href: '/next/articles', label: 'Articles' },
+  { key: 'favorites', href: '/next/favorites', label: 'Favorites' },
+  { key: 'gear', href: '/next/gear', label: 'Gear' },
+  { key: 'wallpapers', href: '/next/wallpapers', label: 'Wallpapers' },
+] as const;
+
+const currentYear = new Date().getFullYear();
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title} — Sha Razeek</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/fonts/made-evolve-sans/made_evolve_sans_bold-webfont.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+    />
+  </head>
+  <body>
+    <a href="#main-content" class="mc-skip-link">Skip to content</a>
+
+    <header class="mc-header">
+      <div class="mc-header-inner">
+        <a href="/next" class="mc-brand">
+          <span class="mc-brand-mark" aria-hidden="true"></span>
+          <span>Sha Razeek</span>
+        </a>
+
+        <nav class="mc-nav" aria-label="Primary">
+          {navLinks.map((item) => (
+            <a
+              href={item.href}
+              class="mc-nav-link"
+              aria-current={activeNav === item.key ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div class="mc-header-actions">
+          <a href="/" class="mc-classic-link">Classic ↗</a>
+          <button
+            class="mc-menu-btn"
+            type="button"
+            popovertarget="mc-mobile-menu"
+            popovertargetaction="toggle"
+            aria-controls="mc-mobile-menu"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+
+      <nav id="mc-mobile-menu" class="mc-mobile-popover" popover="auto" aria-label="Mobile navigation">
+        {navLinks.map((item) => (
+          <a
+            href={item.href}
+            class="mc-mobile-link"
+            aria-current={activeNav === item.key ? 'page' : undefined}
+          >
+            <span>{item.label}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        ))}
+        <div class="mc-mobile-sep" role="separator"></div>
+        <a href="/" class="mc-mobile-link">
+          <span>Classic Site</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    {!hideFooter && (
+      <footer class="mc-footer">
+        <div class="mc-container">
+          <div class="mc-footer-grid">
+            <div>
+              <a href="/next" class="mc-footer-brand">
+                <span class="mc-brand-mark" aria-hidden="true"></span>
+                <span>Sha Razeek</span>
+              </a>
+              <p class="mc-footer-tagline">
+                A self-taught designer and developer crafting hypermedia systems, tactile apps,
+                and mid-century digital spaces from Colombo.
+              </p>
+            </div>
+
+            <div class="mc-footer-col">
+              <h3>Sections</h3>
+              <ul class="mc-footer-list">
+                {navLinks.map((item) => (
+                  <li><a href={item.href}>{item.label}</a></li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="mc-footer-col">
+              <h3>Apps &amp; Spaces</h3>
+              <ul class="mc-footer-list">
+                <li><a href="/music/transistor">Transistor Radio</a></li>
+                <li><a href="/projects/broadcast">Broadcast Live TV</a></li>
+                <li><a href="/projects/spindle">Spindle (macOS)</a></li>
+                <li><a href="/trivia">Trivia Club</a></li>
+                <li><a href="/asmaulhusna">Asma ul Husna</a></li>
+                <li><a href="/sakinah">Sakinah</a></li>
+                <li><a href="/cafe">The Orbital Cafe</a></li>
+              </ul>
+            </div>
+
+            <div class="mc-footer-col">
+              <h3>Connect</h3>
+              <ul class="mc-footer-list">
+                <li><a href="mailto:sharazeek@atomicmail.io">sharazeek@atomicmail.io</a></li>
+                <li><a href="https://github.com/sha-razeek" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+                <li><a href="/next/about#resume">Resume</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mc-footer-bottom">
+            <span>© {currentYear} Sha Razeek</span>
+            <a href="/">Switch to Classic Site ↗</a>
+          </div>
+        </div>
+      </footer>
+    )}
+
+    <script>
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Scroll-driven reveal fallback
+      const supportsViewTl =
+        typeof CSS !== 'undefined' &&
+        CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
+      const reveals = document.querySelectorAll('.mc-reveal');
+      if (!supportsViewTl && !prefersReducedMotion && reveals.length > 0) {
+        document.documentElement.classList.add('mc-js-reveal');
+        const io = new IntersectionObserver(
+          (entries, obs) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+        );
+
+        reveals.forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight && r.bottom > 0) {
+            el.classList.add('is-visible');
+          } else {
+            io.observe(el);
+          }
+        });
+      }
+
+      // Mobile popover auto-close & fallback
+      const mobileMenu = document.getElementById('mc-mobile-menu');
+      const menuBtn = document.querySelector<HTMLButtonElement>('.mc-menu-btn');
+      if (mobileMenu) {
+        const hasNativePopover = Object.hasOwn(HTMLElement.prototype, 'popover');
+        if (!hasNativePopover && menuBtn) {
+          menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('is-open'));
+        }
+        mobileMenu.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            if (hasNativePopover && typeof (mobileMenu as any).hidePopover === 'function') {
+              try {
+                (mobileMenu as any).hidePopover();
+              } catch {
+                // Ignore if already closed
+              }
+            } else {
+              mobileMenu.classList.remove('is-open');
+            }
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

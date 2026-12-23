@@ -1,0 +1,219 @@
+---
+import NextLayout from '../../layouts/NextLayout.astro';
+import { favorites } from '../../data/favorites';
+
+const counts = {
+  all: favorites.length,
+  book: favorites.filter((f) => f.type === 'book').length,
+  movie: favorites.filter((f) => f.type === 'movie').length,
+  tv: favorites.filter((f) => f.type === 'tv').length,
+  music: favorites.filter((f) => f.type === 'music').length,
+};
+---
+
+<NextLayout
+  title="Favorites"
+  description="Curated books, movies, TV dramas, and music albums recommended by Sha Razeek."
+  activeNav="favorites"
+>
+  <section class="mc-page-hero">
+    <div class="mc-container">
+      <span class="mc-eyebrow">The Curated List</span>
+      <h1 class="mc-page-title">Favorites</h1>
+      <p class="mc-page-lead">
+        Books, films, television series, and albums that have inspired, moved, and entertained me.
+      </p>
+
+      <div class="mc-tabs mc-fav-tabs" role="group" aria-label="Filter favorites">
+        <button type="button" class="mc-tab" data-fav-filter="all" aria-pressed="true">All ({counts.all})</button>
+        <button type="button" class="mc-tab" data-fav-filter="book" aria-pressed="false">Books ({counts.book})</button>
+        <button type="button" class="mc-tab" data-fav-filter="movie" aria-pressed="false">Movies ({counts.movie})</button>
+        <button type="button" class="mc-tab" data-fav-filter="tv" aria-pressed="false">TV ({counts.tv})</button>
+        <button type="button" class="mc-tab" data-fav-filter="music" aria-pressed="false">Music ({counts.music})</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mc-band">
+    <div class="mc-container">
+      <div class="mc-fav-grid">
+        {favorites.map((item) => (
+          <article class="mc-fav-card mc-reveal" data-fav-card data-type={item.type}>
+            <div class="mc-fav-media">
+              {item.coverImage && (
+                <img src={item.coverImage} alt={item.title} loading="lazy" decoding="async" />
+              )}
+            </div>
+            <div class="mc-fav-body">
+              <div class="mc-fav-top">
+                <span class="mc-meta mc-meta--accent">{item.type}</span>
+                {item.year && <span class="mc-meta">{item.year}</span>}
+              </div>
+              <h2>{item.title}</h2>
+              <p class="mc-fav-creator">{item.creator}{item.country ? ` · ${item.country}` : ''}</p>
+              {item.description && <p class="mc-fav-desc">{item.description}</p>}
+              {item.youtubeId && (
+                <button
+                  type="button"
+                  class="mc-btn mc-btn--solid mc-btn--sm mc-fav-btn"
+                  data-trailer-id={item.youtubeId}
+                  data-trailer-title={item.title}
+                >
+                  Watch Trailer ▶
+                </button>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <dialog id="mc-trailer-dialog" class="mc-dialog mc-dialog--forest mc-dialog--wide" aria-labelledby="mc-trailer-title">
+    <div class="mc-dialog-head">
+      <h2 id="mc-trailer-title">Trailer</h2>
+      <button type="button" class="mc-dialog-close" data-close-trailer aria-label="Close trailer">×</button>
+    </div>
+    <div class="mc-dialog-body">
+      <div class="mc-trailer-frame">
+        <iframe
+          id="mc-trailer-iframe"
+          title="Movie trailer"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </dialog>
+</NextLayout>
+
+<style>
+  .mc-fav-tabs { margin-top: 2rem; }
+
+  .mc-fav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr));
+    gap: 1.5rem;
+  }
+
+  .mc-fav-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--mc-surface);
+    border: 1px solid var(--mc-line);
+    border-radius: var(--mc-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--mc-shadow-soft);
+    transition: transform var(--mc-t-med), box-shadow var(--mc-t-med);
+  }
+
+  .mc-fav-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--mc-shadow-lift);
+  }
+
+  .mc-fav-media {
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    background: var(--mc-wash);
+  }
+
+  .mc-fav-card[data-type="music"] .mc-fav-media {
+    aspect-ratio: 1;
+  }
+
+  .mc-fav-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: scale 520ms var(--mc-ease);
+  }
+
+  .mc-fav-card:hover .mc-fav-media img {
+    scale: 1.04;
+  }
+
+  .mc-fav-body {
+    padding: 1.25rem 1.35rem 1.45rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.4rem;
+  }
+
+  .mc-fav-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .mc-fav-body h2 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.18;
+  }
+
+  .mc-fav-creator {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #2f6f52;
+  }
+
+  .mc-fav-desc {
+    font-size: 0.88rem;
+    color: var(--mc-ink-muted);
+    line-height: 1.55;
+    margin-bottom: 0.5rem;
+  }
+
+  .mc-fav-btn {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+
+  .mc-trailer-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    border-radius: var(--mc-radius-md);
+    overflow: hidden;
+    background: #000;
+  }
+
+  .mc-trailer-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>
+
+<script>
+  const btns = document.querySelectorAll('[data-fav-filter]');
+  const cards = document.querySelectorAll('[data-fav-card]');
+  const apply = (t) => {
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.favFilter === t)));
+    cards.forEach((c) => { c.hidden = !(t === 'all' || c.dataset.type === t); });
+  };
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const t = b.dataset.favFilter || 'all';
+    const red = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!red && typeof document.startViewTransition === 'function') document.startViewTransition(() => apply(t));
+    else apply(t);
+  }));
+
+  const dialog = document.getElementById('mc-trailer-dialog');
+  const iframe = document.getElementById('mc-trailer-iframe');
+  const titleEl = document.getElementById('mc-trailer-title');
+  document.querySelectorAll('[data-trailer-id]').forEach((btn) => btn.addEventListener('click', () => {
+    if (!dialog || !iframe) return;
+    if (titleEl) titleEl.textContent = `${btn.dataset.trailerTitle || 'Movie'} — Trailer`;
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(btn.dataset.trailerId || '')}?autoplay=1&rel=0`;
+    dialog.showModal();
+  }));
+  dialog?.addEventListener('close', () => { if (iframe) iframe.src = ''; });
+  dialog?.querySelector('[data-close-trailer]')?.addEventListener('click', () => dialog.close());
+  dialog?.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+</script>
