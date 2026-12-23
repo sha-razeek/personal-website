@@ -48,22 +48,18 @@ import Layout from '../layouts/Layout.astro';
         <h2 class="serif-label">What I Do</h2>
         <div class="skills-grid stagger">
           <div class="skill-card">
-            <span class="skill-icon">◈</span>
             <h3>Development</h3>
             <p>Full-stack web development with modern frameworks, APIs, and cloud-native architectures.</p>
           </div>
           <div class="skill-card">
-            <span class="skill-icon">◎</span>
             <h3>UI/UX Design</h3>
             <p>User-centred design with a keen focus on typography, motion, and visual systems.</p>
           </div>
           <div class="skill-card">
-            <span class="skill-icon">✦</span>
             <h3>Hypermedia</h3>
             <p>Building interconnected digital experiences that make proper use of the web's native linking capabilities.</p>
           </div>
           <div class="skill-card">
-            <span class="skill-icon">♫</span>
             <h3>Creative Tech</h3>
             <p>Exploring the boundaries between art, music, and technology through interactive projects.</p>
           </div>
@@ -239,13 +235,6 @@ import Layout from '../layouts/Layout.astro';
   .skill-card:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-md);
-  }
-
-  .skill-icon {
-    font-size: 1.5rem;
-    color: var(--accent-primary);
-    display: block;
-    margin-bottom: 1rem;
   }
 
   .skill-card h3 {
