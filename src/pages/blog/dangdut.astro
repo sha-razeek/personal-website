@@ -1,651 +1,192 @@
 ---
-import NextLayout from '../../layouts/NextLayout.astro';
+import MagazineArticleLayout from '../../layouts/MagazineArticleLayout.astro';
 ---
 
-<NextLayout
+<MagazineArticleLayout
   title="Dangdut: The People's Music of Indonesia"
   description="A personal journey into the rhythmic, rebellious sound of Indonesian Dangdut and its cultural roots."
-  activeNav="articles"
-  hideFooter={true}
+  byline="May 2026 · 8 min read"
+  coverImage="/images/dangdut.webp"
+  coverAlt="Illustration of a Dangdut performance"
+  seamColor="#C1CEA7"
+  midColor="#7E8B67"
+  deepColor="#556343"
 >
-  <article class="mc-mag-shell">
-    <!-- Large Editorial Sidebar -->
-    <aside class="mc-mag-sidebar" style="--mag-seam: #C1CEA7; --mag-mid: #7E8B67; --mag-deep: #556343;">
-      <div class="mc-mag-cover">
-        <img
-          src="/images/dangdut.webp"
-          alt="Illustration of a Dangdut performance"
-          fetchpriority="high"
-          decoding="async"
-        />
-      </div>
+  <p class="mc-mag-lead">
+    The first time I listened to dangdut music, it felt eerily familiar. The melody wasn’t very
+    foreign and even the words sounded recognizable. I actually ended up feeling nostalgic. It
+    was as if I was discovering something from my own past.
+  </p>
 
-      <div class="mc-mag-meta-panel">
-        <a href="/articles" class="mc-mag-back">
-          <span aria-hidden="true">←</span>
-          <span>Articles</span>
-        </a>
+  <p>
+    As it turned out, it was no accident. The words, of course, were Indonesian. And much to my
+    surprise many of them meant exactly what I thought they meant. Bahasa Indonesia has many
+    words in common with Sinhala. Rasa, wanita, istri, raja, manusia, roda, sempurna, it
+    warrants an article of its own. Apparently, both languages share a common ancestry in
+    Sanskrit, Dutch and even Portuguese.
+  </p>
 
-        <div class="mc-mag-title-group">
-          <h1 class="mc-mag-title">Dangdut: The People's Music of Indonesia</h1>
-          <p class="mc-mag-byline">May 2026 · 8 min read</p>
-        </div>
+  <p>
+    And that familiar melody? Well, that was no accident either. While being Indonesian, dangdut
+    was also a melting pot of many different influences and musical styles from around the
+    world. It’s that mix of foreign yet familiar that fascinated me from the beginning and led
+    me to become an ardent fan of this often underrated and under appreciated genre.
+  </p>
 
-        <div class="mc-mag-controls">
-          <div class="mc-mag-progress" aria-hidden="true">
-            <div class="mc-mag-progress-fill" id="mc-mag-fill"></div>
-          </div>
-          <div class="mc-mag-control-row">
-            <span class="mc-mag-cue">Scroll to read →</span>
-            <div class="mc-mag-arrows">
-              <button type="button" class="mc-mag-btn" id="mc-mag-prev" aria-label="Previous column">←</button>
-              <button type="button" class="mc-mag-btn" id="mc-mag-next" aria-label="Next column">→</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </aside>
+  <h2>An Indonesian Phenomenon</h2>
+  <p>
+    Dangdut is quintessentially an Indonesian phenomenon. It is also testament to the diversity
+    of the country of Indonesia, which has over the centuries drawn from many different
+    influences from faraway places like Arabia and India and have blended these with their own
+    traditional art forms such as orkes melayu to create something that is unique, yet in many
+    ways relatable to many different cultures.
+  </p>
 
-    <!-- Horizontally Scrolling Multi-Column Editorial Body -->
-    <div class="mc-mag-viewport">
-      <div class="mc-mag-columns" id="mc-mag-columns" tabindex="0" role="region" aria-label="Article text columns">
-        <p class="mc-mag-lead">
-          The first time I listened to dangdut music, it felt eerily familiar. The melody wasn’t very
-          foreign and even the words sounded recognizable. I actually ended up feeling nostalgic. It
-          was as if I was discovering something from my own past.
-        </p>
+  <p>
+    It is, without a doubt, the most popular music genre in the country. Most of the biggest
+    hits recently have been dangdut songs. Cita Citata’s famous ‘Sakitnya Tuh Disini’ and Siti
+    Badriah’s ‘Lagi Syantik’ comes to mind. Even in sporting events, it is not uncommon to hear
+    a dangdut song or two after an Indonesian athlete or team wins the competition.
+  </p>
 
-        <p>
-          As it turned out, it was no accident. The words, of course, were Indonesian. And much to my
-          surprise many of them meant exactly what I thought they meant. Bahasa Indonesia has many
-          words in common with Sinhala. Rasa, wanita, istri, raja, manusia, roda, sempurna, it
-          warrants an article of its own. Apparently, both languages share a common ancestry in
-          Sanskrit, Dutch and even Portuguese.
-        </p>
+  <p>
+    There are many TV shows dedicated to the genre, even televised awards (most recently the
+    Indonesian Dangdut Awards) and many radio stations which play the characteristic tunes all
+    day long. Music labels like Nagaswara and Sani music specialize in the genre promoting huge
+    names such as Zaskia Gotik and Cita Citata.
+  </p>
 
-        <p>
-          And that familiar melody? Well, that was no accident either. While being Indonesian, dangdut
-          was also a melting pot of many different influences and musical styles from around the
-          world. It’s that mix of foreign yet familiar that fascinated me from the beginning and led
-          me to become an ardent fan of this often underrated and under appreciated genre.
-        </p>
+  <h2>The Genre</h2>
+  <p>
+    Dangdut songs are characterized by catchy melodies which are easy to recognize but are
+    probably a bit hard to describe. Think of Indian music, Arabic music, and even traditional
+    Gamelan music. Now mix that with everything from mellow Asiatic beats to upbeat Western
+    house music, and even Eurodance from the 90s. It even has a way of adopting current trends
+    like trap music into its fold, while still remaining uniquely dangdut.
+  </p>
 
-        <h2>An Indonesian Phenomenon</h2>
-        <p>
-          Dangdut is quintessentially an Indonesian phenomenon. It is also testament to the diversity
-          of the country of Indonesia, which has over the centuries drawn from many different
-          influences from faraway places like Arabia and India and have blended these with their own
-          traditional art forms such as orkes melayu to create something that is unique, yet in many
-          ways relatable to many different cultures.
-        </p>
+  <p>
+    The lyrics are almost always very simple, describing everyday topics such as social and
+    emotional problems. Arguments between husbands and wives, boyfriends and girlfriends,
+    complaints about their significant others, poverty, political issues, and even trending
+    topics of the day are often played out in the songs. And they also contain a good dose of
+    what is often termed Bahasa Gaul, which is sort of the slang of Indonesia. And the usual
+    love that Indonesians have for abbreviations are also portrayed fairly well in the lyrics.
+    For instance, the word Gegana, which stands of 'GElisah, GAlau, MeraNA', which basically
+    means anxious, confused and despondent.
+  </p>
 
-        <p>
-          It is, without a doubt, the most popular music genre in the country. Most of the biggest
-          hits recently have been dangdut songs. Cita Citata’s famous ‘Sakitnya Tuh Disini’ and Siti
-          Badriah’s ‘Lagi Syantik’ comes to mind. Even in sporting events, it is not uncommon to hear
-          a dangdut song or two after an Indonesian athlete or team wins the competition.
-        </p>
+  <blockquote>
+    "Dangdut represents a sensitive and useful prism through which to view Indonesian society."
+  </blockquote>
 
-        <p>
-          There are many TV shows dedicated to the genre, even televised awards (most recently the
-          Indonesian Dangdut Awards) and many radio stations which play the characteristic tunes all
-          day long. Music labels like Nagaswara and Sani music specialize in the genre promoting huge
-          names such as Zaskia Gotik and Cita Citata.
-        </p>
+  <p>
+    Dangdut for me has two distinct styles to speak of. One would be the kind of low tempo music
+    that heavily draws from traditional music forms, and the other, the more upbeat variety,
+    which has influences from western music such as dance, house and even hip-hop. The latter is
+    almost always associated with dance or ‘Goyang’. There are other sub-genres as well, such as
+    Dangdut Koplo.
+  </p>
 
-        <h2>The Genre</h2>
-        <p>
-          Dangdut songs are characterized by catchy melodies which are easy to recognize but are
-          probably a bit hard to describe. Think of Indian music, Arabic music, and even traditional
-          Gamelan music. Now mix that with everything from mellow Asiatic beats to upbeat Western
-          house music, and even Eurodance from the 90s. It even has a way of adopting current trends
-          like trap music into its fold, while still remaining uniquely dangdut.
-        </p>
+  <p>
+    It used to be that dangdut was seen as a musical form that is primarily enjoyed among the
+    lower and lower-middle classes (and it still is). But that has changed over the years, where
+    it has found more universal appeal among all walks of life.
+  </p>
 
-        <p>
-          The lyrics are almost always very simple, describing everyday topics such as social and
-          emotional problems. Arguments between husbands and wives, boyfriends and girlfriends,
-          complaints about their significant others, poverty, political issues, and even trending
-          topics of the day are often played out in the songs. And they also contain a good dose of
-          what is often termed Bahasa Gaul, which is sort of the slang of Indonesia. And the usual
-          love that Indonesians have for abbreviations are also portrayed fairly well in the lyrics.
-          For instance, the word Gegana, which stands of 'GElisah, GAlau, MeraNA', which basically
-          means anxious, confused and despondent.
-        </p>
+  <p>
+    Of course, dangdut is not a music form that is appreciated by everyone in Indonesia. In some
+    ways it is akin to what we Sri Lankans like to call ‘bus’ songs. The kind of songs that you
+    hear blaring from oversized speakers in buses. Dangdut also enjoys a similar fame in that
+    you will hear them being played in buses and angkots, those minivans that are a familiar
+    sight in Indonesian roadways.
+  </p>
 
-        <blockquote>
-          "Dangdut represents a sensitive and useful prism through which to view Indonesian society."
-        </blockquote>
+  <p>
+    The term dangdut is an onomatopoeia, which is actually based on the characteristic sound of
+    the gendang tabla drums that were used from the very early days of the genre.
+  </p>
 
-        <p>
-          Dangdut for me has two distinct styles to speak of. One would be the kind of low tempo music
-          that heavily draws from traditional music forms, and the other, the more upbeat variety,
-          which has influences from western music such as dance, house and even hip-hop. The latter is
-          almost always associated with dance or ‘Goyang’. There are other sub-genres as well, such as
-          Dangdut Koplo.
-        </p>
+  <h2>Rhoma Irama</h2>
+  <p>
+    No discussion of dangdut would be complete without a mention of Rhoma Irama, dubbed ‘Raja
+    Dangdut’ or the King of Dangdut. Originally a member of a rock and roll band he went on to
+    blend western influences with orkes melayu, creating the first dangdut band Orkes Melayu
+    Soneta in the late 60s. After completing the hajj pilgrimage in 1975 his music became more
+    religious and Islamic, and he took to heart the idea that music should instruct, not just
+    entertain.
+  </p>
 
-        <p>
-          It used to be that dangdut was seen as a musical form that is primarily enjoyed among the
-          lower and lower-middle classes (and it still is). But that has changed over the years, where
-          it has found more universal appeal among all walks of life.
-        </p>
+  <p>
+    Rhoma Irama campaigned for the Islamic PPP party in the late seventies during the Suharto
+    era and was banned from state radio and television for nearly a decade. It is not unusual
+    even today for dangdut singers to perform at political rallies and pledge their support for
+    a particular candidate.
+  </p>
 
-        <p>
-          Of course, dangdut is not a music form that is appreciated by everyone in Indonesia. In some
-          ways it is akin to what we Sri Lankans like to call ‘bus’ songs. The kind of songs that you
-          hear blaring from oversized speakers in buses. Dangdut also enjoys a similar fame in that
-          you will hear them being played in buses and angkots, those minivans that are a familiar
-          sight in Indonesian roadways.
-        </p>
+  <figure class="mc-mag-figure">
+    <img src="/images/rhoma-irama.webp" alt="Rhoma Irama cassette tape" loading="lazy" decoding="async" />
+    <figcaption>Rhoma Irama, Raja Dangdut</figcaption>
+  </figure>
 
-        <p>
-          The term dangdut is an onomatopoeia, which is actually based on the characteristic sound of
-          the gendang tabla drums that were used from the very early days of the genre.
-        </p>
+  <h2>The Other Side of Dangdut</h2>
+  <p>
+    As dangdut became more popular and it became commercialized it was increasingly being used
+    as a marketing tool. Erotic dance moves were becoming part and parcel of outdoor
+    performances and were introduced by singers like Inul Daratista whose signature dance move
+    Goyang Ngebor (drill) was one of the earliest manifestations of the kind and shot her into
+    fame in the early 2000s.
+  </p>
 
-        <h2>Rhoma Irama</h2>
-        <p>
-          No discussion of dangdut would be complete without a mention of Rhoma Irama, dubbed ‘Raja
-          Dangdut’ or the King of Dangdut. Originally a member of a rock and roll band he went on to
-          blend western influences with orkes melayu, creating the first dangdut band Orkes Melayu
-          Soneta in the late 60s. After completing the hajj pilgrimage in 1975 his music became more
-          religious and Islamic, and he took to heart the idea that music should instruct, not just
-          entertain.
-        </p>
+  <p>
+    The introduction of such performances has drawn criticism from the king of Dangdut himself
+    who has accused ‘Inul’ and others of corrupting the genre. It also led to an
+    anti-pornography bill in 2008. Probably the seediest aspect of Dangdut performances is
+    called Sawer, where a male audience member would pay money to the female performer to get on
+    stage and dance with her.
+  </p>
 
-        <p>
-          Rhoma Irama campaigned for the Islamic PPP party in the late seventies during the Suharto
-          era and was banned from state radio and television for nearly a decade. It is not unusual
-          even today for dangdut singers to perform at political rallies and pledge their support for
-          a particular candidate.
-        </p>
+  <p>
+    But there have been signs of change with artists like Ayu Ting Ting who deliberately avoid
+    sensual dance moves and try to bring a more playful style to the genre with some added K-pop
+    influence.
+  </p>
 
-        <figure class="mc-mag-figure">
-          <img src="/images/rhoma-irama.webp" alt="Rhoma Irama cassette tape" loading="lazy" decoding="async" />
-          <figcaption>Rhoma Irama — Raja Dangdut</figcaption>
-        </figure>
+  <h2>Dangdut and Religion</h2>
+  <p>
+    Dangdut as I had mentioned, is a genre of contrasts. On the other end of the spectrum, there
+    are artists like Novi Ayla, donning hijabs and exclusively known for their Dangdut songs of
+    a more religious nature. There are Islamic nasheeds which have been performed in Dangdut
+    style.
+  </p>
 
-        <h2>The Other Side of Dangdut</h2>
-        <p>
-          As dangdut became more popular and it became commercialized it was increasingly being used
-          as a marketing tool. Erotic dance moves were becoming part and parcel of outdoor
-          performances and were introduced by singers like Inul Daratista whose signature dance move
-          Goyang Ngebor (drill) was one of the earliest manifestations of the kind and shot her into
-          fame in the early 2000s.
-        </p>
+  <p>
+    Although Dangdut was never an Islamic music form, it drew greatly from Arabic influences
+    such as gambus music and other middle-eastern genres. Even some of the earliest stars of
+    Dangdut such as Elvy Sukaesih, known as Ratu Dangdut or the ‘Queen of Dangdut’ have credited
+    their vocal style to the training they received in Quranic recitation.
+  </p>
 
-        <p>
-          The introduction of such performances has drawn criticism from the king of Dangdut himself
-          who has accused ‘Inul’ and others of corrupting the genre. It also led to an
-          anti-pornography bill in 2008. Probably the seediest aspect of Dangdut performances is
-          called Sawer, where a male audience member would pay money to the female performer to get on
-          stage and dance with her.
-        </p>
+  <h2>The Rest of the World</h2>
+  <p>
+    The phenomenon had also been picked up by Malaysia fairly early on, who have produced
+    successful Dangdut singers in the likes of Amelia and Mas Idayu. Once upon a time, it was
+    easy to dismiss the genre as ‘tribal’ or even ‘low-class’ music. But dangdut now enjoys a
+    more general audience and has the potential to appeal to an even wider audience outside
+    South East Asia.
+  </p>
 
-        <p>
-          But there have been signs of change with artists like Ayu Ting Ting who deliberately avoid
-          sensual dance moves and try to bring a more playful style to the genre with some added K-pop
-          influence.
-        </p>
+  <p>
+    I have introduced dangdut music to some of my friends here in Sri Lanka and they all agree
+    that the music kind of reminds them of Sri Lankan songs. It is that kind of familiarity that
+    makes it both uniquely Indonesian and universal at the same time.
+  </p>
 
-        <h2>Dangdut and Religion</h2>
-        <p>
-          Dangdut as I had mentioned, is a genre of contrasts. On the other end of the spectrum, there
-          are artists like Novi Ayla, donning hijabs and exclusively known for their Dangdut songs of
-          a more religious nature. There are Islamic nasheeds which have been performed in Dangdut
-          style.
-        </p>
-
-        <p>
-          Although Dangdut was never an Islamic music form, it drew greatly from Arabic influences
-          such as gambus music and other middle-eastern genres. Even some of the earliest stars of
-          Dangdut such as Elvy Sukaesih, known as Ratu Dangdut or the ‘Queen of Dangdut’ have credited
-          their vocal style to the training they received in Quranic recitation.
-        </p>
-
-        <h2>The Rest of the World</h2>
-        <p>
-          The phenomenon had also been picked up by Malaysia fairly early on, who have produced
-          successful Dangdut singers in the likes of Amelia and Mas Idayu. Once upon a time, it was
-          easy to dismiss the genre as ‘tribal’ or even ‘low-class’ music. But dangdut now enjoys a
-          more general audience and has the potential to appeal to an even wider audience outside
-          South East Asia.
-        </p>
-
-        <p>
-          I have introduced dangdut music to some of my friends here in Sri Lanka and they all agree
-          that the music kind of reminds them of Sri Lankan songs. It is that kind of familiarity that
-          makes it both uniquely Indonesian and universal at the same time.
-        </p>
-
-        <footer class="mc-mag-end">
-          <div class="mc-mag-end-links">
-            <a href="/blog/enka" class="mc-btn">← Enka</a>
-            <a href="/articles" class="mc-btn mc-btn--solid">All Articles</a>
-          </div>
-          <button type="button" class="mc-mag-top-btn" id="mc-mag-start">← Back to Start</button>
-        </footer>
-      </div>
+  <footer class="mc-mag-end">
+    <div class="mc-mag-end-links">
+      <a href="/blog/enka" class="mc-btn">← Enka</a>
+      <a href="/articles" class="mc-btn mc-btn--solid">All Articles</a>
     </div>
-  </article>
-</NextLayout>
-
-<style>
-  .mc-mag-shell {
-    display: grid;
-    grid-template-columns: clamp(300px, 28vw, 410px) minmax(0, 1fr);
-    height: 100dvh;
-    padding-top: var(--mc-header-h);
-    overflow: hidden;
-    background: var(--mc-canvas);
-  }
-
-  /* ---- Large Left Editorial Sidebar ---- */
-  .mc-mag-sidebar {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    background: linear-gradient(
-      180deg,
-      var(--mag-seam) 0%,
-      var(--mag-seam) 44%,
-      var(--mag-mid) 68%,
-      var(--mag-deep) 100%
-    );
-    color: #FFFFFF;
-  }
-
-  .mc-mag-cover {
-    position: relative;
-    flex: 0 0 46%;
-    min-height: 220px;
-    overflow: hidden;
-    background: var(--mag-seam);
-  }
-
-  .mc-mag-cover img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 35%;
-    display: block;
-  }
-
-  .mc-mag-cover::after {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    bottom: 0;
-    height: 36%;
-    pointer-events: none;
-    background: linear-gradient(to bottom, transparent 0%, var(--mag-seam) 100%);
-    background: linear-gradient(
-      to bottom,
-      transparent 0%,
-      color-mix(in srgb, var(--mag-seam) 35%, transparent) 52%,
-      color-mix(in srgb, var(--mag-seam) 78%, transparent) 82%,
-      var(--mag-seam) 100%
-    );
-  }
-
-  .mc-mag-meta-panel {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 1.25rem;
-    padding: clamp(1.25rem, 2.6vh, 2rem) clamp(1.5rem, 2.4vw, 2.25rem) clamp(1.4rem, 2.8vh, 2rem);
-  }
-
-  .mc-mag-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    align-self: flex-start;
-    font-family: var(--mc-font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: rgba(255, 255, 255, 0.88);
-    padding: 0.32rem 0.65rem;
-    border-radius: 7px;
-    background: rgba(28, 46, 38, 0.22);
-    transition: background-color var(--mc-t-fast), color var(--mc-t-fast);
-  }
-
-  .mc-mag-back:hover {
-    background: rgba(28, 46, 38, 0.4);
-    color: #FFFFFF;
-  }
-
-  .mc-mag-title-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    margin-block: auto;
-  }
-
-  .mc-mag-title {
-    font-family: var(--mc-font-display);
-    font-size: clamp(1.85rem, 1.25rem + 1.5vw, 2.75rem);
-    font-weight: 800;
-    line-height: 1.03;
-    letter-spacing: -0.03em;
-    color: #FFFFFF;
-  }
-
-  .mc-mag-byline {
-    font-family: var(--mc-font-mono);
-    font-size: 0.74rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.82);
-  }
-
-  .mc-mag-controls {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.22);
-  }
-
-  .mc-mag-progress {
-    height: 2px;
-    background: rgba(255, 255, 255, 0.25);
-    border-radius: 99px;
-    overflow: hidden;
-  }
-
-  .mc-mag-progress-fill {
-    width: 100%;
-    height: 100%;
-    background: #FFFFFF;
-    transform-origin: left center;
-    transform: scaleX(0);
-    transition: transform 80ms linear;
-  }
-
-  .mc-mag-control-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
-  .mc-mag-cue {
-    font-family: var(--mc-font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.82);
-  }
-
-  .mc-mag-arrows {
-    display: flex;
-    gap: 0.35rem;
-  }
-
-  .mc-mag-btn {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    background: rgba(255, 255, 255, 0.12);
-    color: #FFFFFF;
-    font-size: 0.95rem;
-    line-height: 1;
-    cursor: pointer;
-    transition: background-color var(--mc-t-fast), color var(--mc-t-fast);
-  }
-
-  .mc-mag-btn:hover {
-    background: #FFFFFF;
-    color: var(--mc-ink);
-  }
-
-  /* ---- Horizontally Scrolling Multi-Column Editorial Area ---- */
-  .mc-mag-viewport {
-    position: relative;
-    min-width: 0;
-    height: 100%;
-    overflow: hidden;
-  }
-
-  .mc-mag-columns {
-    height: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    column-width: 350px;
-    column-gap: clamp(2.75rem, 4.2vw, 4.5rem);
-    column-rule: 1px solid var(--mc-line);
-    column-fill: auto;
-    padding: clamp(2rem, 4.5vh, 3.5rem) clamp(2rem, 4.5vw, 4rem);
-    scrollbar-width: thin;
-    scrollbar-color: rgba(28, 46, 38, 0.25) transparent;
-    outline: none;
-  }
-
-  .mc-mag-columns p {
-    font-size: 1.02rem;
-    line-height: 1.72;
-    color: var(--mc-ink-muted);
-    margin: 0 0 1.2rem;
-  }
-
-  .mc-mag-columns .mc-mag-lead {
-    font-size: 1.18rem;
-    font-weight: 500;
-    line-height: 1.6;
-    color: var(--mc-ink);
-    margin-bottom: 1.45rem;
-  }
-
-  .mc-mag-columns h2 {
-    font-family: var(--mc-font-display);
-    font-size: 1.6rem;
-    font-weight: 800;
-    line-height: 1.12;
-    letter-spacing: -0.025em;
-    color: var(--mc-ink);
-    margin: 1.75rem 0 0.75rem;
-    break-after: avoid;
-    page-break-after: avoid;
-  }
-
-  .mc-mag-columns blockquote {
-    margin: 1.4rem 0;
-    padding: 1.15rem 1.35rem;
-    border-left: 3px solid var(--mc-coral);
-    background: var(--mc-wash);
-    border-radius: 0 var(--mc-radius-sm) var(--mc-radius-sm) 0;
-    font-family: var(--mc-font-display);
-    font-size: 1.18rem;
-    font-weight: 600;
-    line-height: 1.45;
-    color: var(--mc-ink);
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .mc-mag-figure {
-    margin: 1.25rem 0 1.4rem;
-    border-radius: var(--mc-radius-md);
-    overflow: hidden;
-    border: 1px solid var(--mc-line);
-    background: var(--mc-surface);
-    box-shadow: var(--mc-shadow-soft);
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .mc-mag-figure img {
-    width: 100%;
-    height: min(36vh, 270px);
-    object-fit: cover;
-    display: block;
-  }
-
-  .mc-mag-figure figcaption {
-    padding: 0.7rem 1rem;
-    font-family: var(--mc-font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--mc-ink-muted);
-  }
-
-  .mc-mag-end {
-    margin-top: 2rem;
-    padding-top: 1.5rem;
-    padding-right: clamp(2rem, 4vw, 4rem);
-    border-top: 1px solid var(--mc-line);
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .mc-mag-end-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-  }
-
-  .mc-mag-top-btn {
-    align-self: flex-start;
-    border: none;
-    background: transparent;
-    padding: 0.25rem 0;
-    font-family: var(--mc-font-mono);
-    font-size: 0.74rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--mc-ink-muted);
-    cursor: pointer;
-    transition: color var(--mc-t-fast);
-  }
-
-  .mc-mag-top-btn:hover {
-    color: var(--mc-coral);
-  }
-
-  /* ---- Mobile / Narrow Screens: Clean Vertical Reading ---- */
-  @media (max-width: 900px) {
-    .mc-mag-shell {
-      grid-template-columns: 1fr;
-      height: auto;
-      overflow: visible;
-    }
-
-    .mc-mag-sidebar {
-      height: auto;
-    }
-
-    .mc-mag-cover {
-      flex: none;
-      height: clamp(220px, 34vh, 320px);
-    }
-
-    .mc-mag-controls {
-      display: none;
-    }
-
-    .mc-mag-viewport {
-      height: auto;
-      overflow: visible;
-    }
-
-    .mc-mag-columns {
-      height: auto;
-      overflow: visible;
-      column-width: auto;
-      column-count: 1;
-      column-rule: none;
-      padding: 2rem clamp(1.25rem, 5vw, 2rem) 4rem;
-      max-width: 44rem;
-      margin-inline: auto;
-    }
-
-    .mc-mag-figure img {
-      height: auto;
-      max-height: 360px;
-    }
-
-    .mc-mag-end {
-      padding-right: 0;
-    }
-
-    .mc-mag-top-btn {
-      display: none;
-    }
-  }
-</style>
-
-<script>
-  const scroller = document.getElementById('mc-mag-columns');
-  const fill = document.getElementById('mc-mag-fill');
-  const prevBtn = document.getElementById('mc-mag-prev');
-  const nextBtn = document.getElementById('mc-mag-next');
-  const startBtn = document.getElementById('mc-mag-start');
-  const isDesktop = () => window.matchMedia('(min-width: 901px)').matches;
-  const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const updateProgress = () => {
-    if (!scroller || !fill) return;
-    const max = Math.max(1, scroller.scrollWidth - scroller.clientWidth);
-    const pct = Math.min(1, Math.max(0, scroller.scrollLeft / max));
-    fill.style.transform = `scaleX(${pct.toFixed(4)})`;
-  };
-
-  const stepByColumn = (dir: number) => {
-    if (!scroller) return;
-    const step = Math.max(360, scroller.clientWidth * 0.72);
-    scroller.scrollBy({
-      left: dir * step,
-      behavior: reducedMotion() ? 'auto' : 'smooth',
-    });
-  };
-
-  scroller?.addEventListener('scroll', updateProgress, { passive: true });
-  window.addEventListener('resize', updateProgress, { passive: true });
-
-  // Translate vertical wheel scrolls into smooth horizontal column gliding on desktop
-  scroller?.addEventListener(
-    'wheel',
-    (e) => {
-      if (!isDesktop()) return;
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-        e.preventDefault();
-        scroller.scrollLeft += e.deltaY;
-      }
-    },
-    { passive: false }
-  );
-
-  prevBtn?.addEventListener('click', () => stepByColumn(-1));
-  nextBtn?.addEventListener('click', () => stepByColumn(1));
-  startBtn?.addEventListener('click', () => {
-    scroller?.scrollTo({ left: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
-  });
-
-  window.addEventListener('keydown', (e) => {
-    if (!isDesktop()) return;
-    const tag = (e.target as HTMLElement | null)?.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'BUTTON' || tag === 'A') return;
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      stepByColumn(1);
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      stepByColumn(-1);
-    }
-  });
-
-  updateProgress();
-</script>
+    <button type="button" class="mc-mag-top-btn" id="mc-mag-start">← Back to Start</button>
+  </footer>
+</MagazineArticleLayout>

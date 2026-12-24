@@ -1,259 +1,127 @@
 ---
-import Layout from '../../layouts/Layout.astro';
+import MagazineArticleLayout from '../../layouts/MagazineArticleLayout.astro';
 ---
 
-<Layout title="City Pop: Tokyo's Neon Dreamscape" description="Exploring the glossy, sun-drenched sound of 1980s Japanese City Pop">
-  <nav class="breadcrumb">
-    <a href="/blog">Articles</a>
-    <span class="breadcrumb-sep">→</span>
-    <a href="/music">Music</a>
-    <span class="breadcrumb-sep">→</span>
-    <span class="breadcrumb-current">City Pop</span>
-  </nav>
+<MagazineArticleLayout
+  title="City Pop: Tokyo's Neon Dreamscape"
+  description="Exploring the glossy, sun-drenched sound of 1980s Japanese City Pop"
+  byline="May 2026 · 8 min read"
+  coverImage="/images/city-pop-hero.webp"
+  coverAlt="1980s Tokyo Neon Streetscape"
+  seamColor="#BAD7C8"
+  midColor="#6B9485"
+  deepColor="#3F6559"
+>
+  <p class="mc-mag-lead">
+    There's a specific kind of nostalgia you feel for a time and place you've never experienced.
+    For many of us, that place is 1980s Tokyo, and the soundtrack is City Pop.
+  </p>
 
-  <article class="article-page">
-    <header class="article-header">
-      <h1>City Pop: Tokyo's Neon Dreamscape</h1>
-      <p class="article-meta">May 2026 · 8 min read</p>
-    </header>
+  <h2>What Is City Pop?</h2>
+  <p>
+    City Pop (シティ・ポップ) isn't a genre that was called by that name during its heyday. The term
+    was coined retroactively by Japanese music enthusiasts and later popularized online. It refers to a
+    style of Japanese pop music that emerged in the late 1970s and peaked in the mid-to-late 1980s,
+    a fusion of funk, disco, soft rock, R&amp;B, and jazz, all filtered through Japan's uniquely polished
+    production sensibility.
+  </p>
 
-    <div class="article-content">
-      <div class="article-image-container wide-image stagger">
-        <img src="/images/city-pop-hero.webp" alt="1980s Tokyo Neon Streetscape" class="article-hero-img" />
-      </div>
+  <p>
+    The music sounds like driving along the Bayshore Route at dusk with the windows down, the city
+    lights beginning to blink on one by one. It sounds like a warm summer evening, the distant hum
+    of neon, and the promise that everything will work out beautifully.
+  </p>
 
-      <p class="article-lead stagger">
-        There's a specific kind of nostalgia you feel for a time and place you've never experienced.
-        For many of us, that place is 1980s Tokyo, and the soundtrack is City Pop.
-      </p>
+  <h2>The Key Artists</h2>
+  <p>
+    <strong>Tatsuro Yamashita</strong> is often considered the king of City Pop. His meticulous
+    production, silky vocals, and impeccable arrangements, particularly on albums like
+    <em>Ride on Time</em> and <em>For You</em>, define the genre's sound. His wife,
+    <strong>Mariya Takeuchi</strong>, created perhaps the most iconic City Pop track with
+    <em>"Plastic Love"</em> (1984), a song that would go viral on YouTube decades after its release,
+    sparking a global City Pop renaissance.
+  </p>
 
-      <h2 class="stagger">What Is City Pop?</h2>
-      <p class="stagger">
-        City Pop (シティ・ポップ) isn't a genre that was called by that name during its heyday. The term
-        was coined retroactively by Japanese music enthusiasts and later popularized online. It refers to a
-        style of Japanese pop music that emerged in the late 1970s and peaked in the mid-to-late 1980s,
-        a fusion of funk, disco, soft rock, R&B, and jazz, all filtered through Japan's uniquely polished
-        production sensibility.
-      </p>
+  <p>
+    Other essential artists include <strong>Toshiki Kadomatsu</strong>, whose funk-infused tracks
+    practically drip with summer; <strong>Anri</strong>, whose dreamy vocals float over sophisticated
+    arrangements; <strong>Takao Kisugi</strong>, a songwriter whose work with producer Ryuichi Sakamoto
+    bridged pop and art music; and <strong>Miki Matsubara</strong>, whose <em>"Stay With Me"</em>
+    became an anthem for an entire generation, and a new one.
+  </p>
 
-      <p class="stagger">
-        The music sounds like driving along the Bayshore Route at dusk with the windows down, the city
-        lights beginning to blink on one by one. It sounds like a warm summer evening, the distant hum
-        of neon, and the promise that everything will work out beautifully.
-      </p>
+  <h2>The Sound of Optimism</h2>
+  <p>
+    What makes City Pop so captivating isn't just the music itself, it's the world it evokes.
+    Japan's bubble economy era (roughly 1986–1991) was a period of extraordinary economic growth
+    and cultural confidence. The album covers feature palm trees, convertibles, and sunsets over
+    the Pacific. The production is lush and expensive-sounding. Every note whispers:
+    <em>the future is bright, and we're driving toward it at full speed.</em>
+  </p>
 
-      <h2 class="stagger">The Key Artists</h2>
-      <p class="stagger">
-        <strong>Tatsuro Yamashita</strong> is often considered the king of City Pop. His meticulous
-        production, silky vocals, and impeccable arrangements, particularly on albums like
-        <em>Ride on Time</em> and <em>For You</em>, define the genre's sound. His wife,
-        <strong>Mariya Takeuchi</strong>, created perhaps the most iconic City Pop track with
-        <em>"Plastic Love"</em> (1984), a song that would go viral on YouTube decades after its release,
-        sparking a global City Pop renaissance.
-      </p>
+  <blockquote>
+    "City Pop is nostalgia for a future that never arrived, or perhaps one that arrived
+    and passed while we weren't looking."
+  </blockquote>
 
-      <p class="stagger">
-        Other essential artists include <strong>Toshiki Kadomatsu</strong>, whose funk-infused tracks
-        practically drip with summer; <strong>Anri</strong>, whose dreamy vocals float over sophisticated
-        arrangements; <strong>Takao Kisugi</strong>, a songwriter whose work with producer Ryuichi Sakamoto
-        bridged pop and art music; and <strong>Miki Matsubara</strong>, whose <em>"Stay With Me"</em>
-        became an anthem for an entire generation, and a new one.
-      </p>
+  <p>
+    There's a bittersweet quality to listening to City Pop now. Japan's bubble economy burst in the
+    early 1990s, ushering in decades of economic stagnation. The carefree optimism of these songs
+    stands in contrast to the reality that followed. But maybe that's exactly why the music resonates
+    so deeply today, in our own era of uncertainty, it reminds us that joy, however fleeting, is real.
+  </p>
 
+  <h2>The Internet Renaissance</h2>
+  <p>
+    In 2017, Mariya Takeuchi's "Plastic Love" went viral after a YouTube recommendation algorithm
+    surfaced a vinyl rip with an evocative album cover. The video accumulated tens of millions of
+    views, introducing City Pop to a global audience. Suddenly, playlists, blogs, and YouTube channels
+    dedicated to the genre proliferated.
+  </p>
 
-      <h2 class="stagger">The Sound of Optimism</h2>
-      <p class="stagger">
-        What makes City Pop so captivating isn't just the music itself, it's the world it evokes.
-        Japan's bubble economy era (roughly 1986–1991) was a period of extraordinary economic growth
-        and cultural confidence. The album covers feature palm trees,convertibles, and sunsets over
-        the Pacific. The production is lush and expensive-sounding. Every note whispers:
-        <em>the future is bright, and we're driving toward it at full speed.</em>
-      </p>
+  <p>
+    This digital rediscovery has led to reissues of classic albums, new artists inspired by the
+    City Pop sound (like <strong>Yeule</strong> and <strong>FM Static</strong>), and a broader
+    appreciation for Japan's rich pop music history beyond anime soundtracks and J-pop idol culture.
+  </p>
 
-      <blockquote class="stagger">
-        "City Pop is nostalgia for a future that never arrived, or perhaps one that arrived
-        and passed while we weren't looking."
-      </blockquote>
+  <h2>Essential Listening</h2>
+  <p>If you're new to City Pop, here's where to start:</p>
 
-      <p class="stagger">
-        There's a bittersweet quality to listening to City Pop now. Japan's bubble economy burst in the
-        early 1990s, ushering in decades of economic stagnation. The carefree optimism of these songs
-        stands in contrast to the reality that followed. But maybe that's exactly why the music resonates
-        so deeply today, in our own era of uncertainty, it reminds us that joy, however fleeting, is real.
-      </p>
+  <ul class="mc-mag-tracks">
+    <li>
+      <strong>Tatsuro Yamashita, "Ride on Time"</strong>
+      <span>The definitive City Pop anthem. A soaring, sunshine-drenched masterpiece.</span>
+    </li>
+    <li>
+      <strong>Mariya Takeuchi, "Plastic Love"</strong>
+      <span>The song that started it all (again). Funk, heartbreak, and immaculate production.</span>
+    </li>
+    <li>
+      <strong>Toshiki Kadomatsu, "Airport Lady"</strong>
+      <span>Pure summer escapism with brass, slap bass, and unbridled joy.</span>
+    </li>
+    <li>
+      <strong>Anri, "Remember Summer Days"</strong>
+      <span>Dreamy, wistful, and impossibly beautiful. A sunset in song form.</span>
+    </li>
+    <li>
+      <strong>Miki Matsubara, "Stay With Me"</strong>
+      <span>A song about longing that transcends language and time.</span>
+    </li>
+  </ul>
 
+  <p>
+    City Pop is more than a genre, it's a portal. Each track is a time machine set to a future
+    that glowed with possibility. And the beautiful thing is, we can visit whenever we want.
+    Just press play.
+  </p>
 
-      <h2 class="stagger">The Internet Renaissance</h2>
-      <p class="stagger">
-        In 2017, Mariya Takeuchi's "Plastic Love" went viral after a YouTube recommendation algorithm
-        surfaced a vinyl rip with an evocative album cover. The video accumulated tens of millions of
-        views, introducing City Pop to a global audience. Suddenly, playlists, blogs, and YouTube channels
-        dedicated to the genre proliferated.
-      </p>
-
-      <p class="stagger">
-        This digital rediscovery has led to reissues of classic albums, new artists inspired by the
-        City Pop sound (like <strong>Yeule</strong> and <strong>FM Static</strong>), and a broader
-        appreciation for Japan's rich pop music history beyond anime soundtracks and J-pop idol culture.
-      </p>
-
-      <h2 class="stagger">Essential Listening</h2>
-      <p class="stagger">If you're new to City Pop, here's where to start:</p>
-
-      <div class="listening-guide stagger">
-        <div class="listening-item">
-          <strong>Tatsuro Yamashita, "Ride on Time"</strong>
-          <p>The definitive City Pop anthem. A soaring, sunshine-drenched masterpiece.</p>
-        </div>
-        <div class="listening-item">
-          <strong>Mariya Takeuchi, "Plastic Love"</strong>
-          <p>The song that started it all (again). Funk, heartbreak, and immaculate production.</p>
-        </div>
-        <div class="listening-item">
-          <strong>Toshiki Kadomatsu, "Airport Lady"</strong>
-          <p>Pure summer escapism with brass, slap bass, and unbridled joy.</p>
-        </div>
-        <div class="listening-item">
-          <strong>Anri, "Remember Summer Days"</strong>
-          <p>Dreamy, wistful, and impossibly beautiful. A sunset in song form.</p>
-        </div>
-        <div class="listening-item">
-          <strong>Miki Matsubara, "Stay With Me"</strong>
-          <p>A song about longing that transcends language and time.</p>
-        </div>
-      </div>
-
-
-      <p class="stagger">
-        City Pop is more than a genre, it's a portal. Each track is a time machine set to a future
-        that glowed with possibility. And the beautiful thing is, we can visit whenever we want.
-        Just press play.
-      </p>
-
-
-      <!-- Article navigation -->
-      <div class="article-nav">
-        <a href="/blog/enka" class="btn">Next: Enka →</a>
-        <a href="/blog" class="btn">← All Articles</a>
-      </div>
+  <footer class="mc-mag-end">
+    <div class="mc-mag-end-links">
+      <a href="/blog/enka" class="mc-btn">Next: Enka →</a>
+      <a href="/articles" class="mc-btn mc-btn--solid">All Articles</a>
     </div>
-  </article>
-</Layout>
-
-<style>
-  .breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    margin-bottom: 1.5rem;
-    color: var(--color-warm-gray);
-  }
-  .breadcrumb a { color: var(--accent-primary); }
-  .breadcrumb-sep { opacity: 0.5; }
-
-  .article-page { max-width: 840px; margin: 0 auto; }
-
-  .article-header {
-    padding: 0;
-    margin-bottom: 3.5rem;
-  }
-
-  .article-category {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-warm-gray);
-  }
-
-  .article-header h1 {
-    font-size: clamp(2.5rem, 8vw, 4.5rem);
-    line-height: 1.1;
-    margin: 1rem 0;
-    background: linear-gradient(135deg, #E76F51, #E9C46A);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    display: inline-block;
-    font-weight: 800;
-  }
-
-  .article-meta {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--color-warm-gray);
-  }
-
-
-
-  /* Image placeholders */
-  .article-image {
-    position: relative;
-  }
-
-  .city-pop-hero {
-    height: 240px;
-    background: linear-gradient(135deg, #E76F51, #E9C46A, #F4A261);
-  }
-
-  .city-pop-vinyl {
-    height: 180px;
-    background: linear-gradient(135deg, #264653, #2A9D8F);
-  }
-
-  .city-pop-neon {
-    height: 200px;
-    background: linear-gradient(135deg, #E76F51, #264653);
-  }
-
-  .img-overlay {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0,0,0,0.15);
-  }
-
-  .img-label {
-    font-family: var(--font-heading);
-    font-size: 1.2rem;
-    color: white;
-    text-shadow: 0 1px 8px rgba(0,0,0,0.3);
-    letter-spacing: 0.05em;
-  }
-
-  /* Listening guide */
-  .listening-guide {
-    margin: 1.5rem 0;
-  }
-
-  .listening-item {
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--border-color);
-  }
-
-  .listening-item strong {
-    display: block;
-    font-family: var(--font-heading);
-    margin-bottom: 0.25rem;
-    color: var(--text-primary);
-  }
-
-  .listening-item p {
-    font-size: 0.9rem;
-    margin-bottom: 0;
-  }
-
-  .article-nav {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 3rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--border-color);
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-</style>
+    <button type="button" class="mc-mag-top-btn" id="mc-mag-start">← Back to Start</button>
+  </footer>
+</MagazineArticleLayout>
