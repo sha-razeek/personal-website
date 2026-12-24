@@ -1,14 +1,28 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import Sidebar from '../components/Sidebar.astro';
+import SectionRail from '../components/SectionRail.astro';
 import '../styles/global.css';
 
 interface Props {
   title: string;
   description?: string;
+  railTitle?: string;
+  railImage?: string;
+  railImagePosition?: string;
+  railColor?: string;
 }
 
-const { title, description = 'Sha Razeek, Developer, Hypermedia & UI/UX Specialist' } = Astro.props;
+const {
+  title,
+  description = 'Sha Razeek — Architect, UI/UX Designer & Full-Stack Developer',
+  railTitle,
+  railImage,
+  railImagePosition = '50% 60%',
+  railColor,
+} = Astro.props;
+
+const hasRail = Boolean(railTitle && railImage);
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -18,16 +32,55 @@ const { title, description = 'Sha Razeek, Developer, Hypermedia & UI/UX Speciali
   <meta name="description" content={description} />
   <title>{title ? `${title} | Sha Razeek` : 'Sha Razeek'}</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link
+    rel="preload"
+    href="/fonts/made-evolve-sans/made_evolve_sans_bold-webfont.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
   <ClientRouter />
 </head>
 <body>
   <div class="app-layout">
     <Sidebar />
-    <main class="main-content">
-      <div class="content-wrapper">
-        <slot />
+    {hasRail ? (
+      <div class="mc-rail-shell mc-rail-shell--legacy">
+        <SectionRail
+          title={railTitle!}
+          image={railImage!}
+          imagePosition={railImagePosition}
+          color={railColor}
+          topOffset="var(--mc-legacy-top, 80px)"
+        />
+        <main class="main-content mc-rail-main mc-rail-main--legacy">
+          <div class="content-wrapper">
+            <slot />
+          </div>
+        </main>
       </div>
-    </main>
+    ) : (
+      <main class="main-content">
+        <div class="content-wrapper">
+          <slot />
+        </div>
+      </main>
+    )}
   </div>
 </body>
 </html>
+
+<style>
+  .mc-rail-shell--legacy {
+    --mc-legacy-top: 80px;
+  }
+
+  @media (max-width: 1024px) {
+    .mc-rail-shell--legacy {
+      --mc-legacy-top: 0px;
+    }
+    .mc-rail-main--legacy {
+      padding-top: var(--page-padding);
+    }
+  }
+</style>

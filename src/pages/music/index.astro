@@ -5,14 +5,18 @@ import { musicArticles } from '../../data/music';
 const musicOnly = musicArticles.filter(a => a.genre !== 'Tech');
 ---
 
-<Layout title="Music" description="Music writing, playlists, and the Transistor radio player">
+<Layout
+  title="Music"
+  description="Music writing, playlists, and the Transistor radio player"
+  railTitle="Music"
+  railImage="/images/clay-music.webp"
+  railImagePosition="50% 60%"
+  railColor="#B5BC9D"
+>
   <div class="modernist-grid">
     <section class="grid-section hero-modernist-page">
       <div class="hero-content">
-        <span class="hero-eyebrow">The Soundscape</span>
-        <h1 class="hero-title">
-          <span class="gradient-text">Music</span>
-        </h1>
+        <h1 class="mc-rail-sr-title">Music</h1>
         <p class="hero-description">
           Writing about music, discovering sounds, and tuning in to global frequencies.
         </p>
@@ -25,7 +29,6 @@ const musicOnly = musicArticles.filter(a => a.genre !== 'Tech');
         <div class="feature-img-container">
           <img src="/images/radio.webp" alt="Transistor Radio" class="feature-img" />
           <div class="feature-label-overlay">
-            <span class="feature-eyebrow">Live Now</span>
             <h3>Transistor Radio</h3>
           </div>
         </div>

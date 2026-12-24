@@ -5,6 +5,10 @@ import Layout from '../../layouts/Layout.astro';
 <Layout 
   title="Spindle — Native macOS Music Player" 
   description="A fast, tactile native macOS music player built with SwiftUI, featuring a 3D vinyl drawer and zero-storage-duplication Apple Music library integration."
+  railTitle="Spindle"
+  railImage="/images/clay-spindle.webp"
+  railImagePosition="50% 65%"
+  railColor="#CBCFB1"
 >
   <nav class="breadcrumb">
     <a href="/projects">Projects</a>
@@ -77,7 +81,6 @@ import Layout from '../../layouts/Layout.astro';
     <!-- Core Philosophy: Zero Duplication -->
     <section class="content-block">
       <div class="section-heading">
-        <span class="eyebrow">Direct Integration</span>
         <h2>Zero-Duplication Architecture</h2>
         <p class="section-desc">
           Instead of forcing you to re-index or copy thousands of files into a proprietary database, Spindle connects directly to your existing Apple Music database via macOS's native <code>iTunesLibrary.framework</code>. Song metadata, album artwork, and playlists are read directly in place, while playback streams straight from your original local audio files without creating shadow libraries or duplicating disk storage.
@@ -88,7 +91,6 @@ import Layout from '../../layouts/Layout.astro';
     <!-- Feature 1: 3D Vinyl Drawer -->
     <section class="content-block feature-spotlight">
       <div class="spotlight-text">
-        <span class="eyebrow">Tactile Hardware Aesthetic</span>
         <h2>The 3D Vinyl Drawer</h2>
         <p>
           Browsing digital music often feels like scrolling through an endless spreadsheet. Spindle recaptures the tactility of crate digging with an interactive vertical stack of album jackets tilted in true 3D perspective space.
@@ -112,7 +114,6 @@ import Layout from '../../layouts/Layout.astro';
     <!-- Feature 2: Expanded Now Playing & Spectrogram -->
     <section class="content-block feature-spotlight feature-spotlight--reverse">
       <div class="spotlight-text">
-        <span class="eyebrow">Audiophile Interaction</span>
         <h2>Expanded Now Playing & Spectrogram Seeker</h2>
         <p>
           A distraction-free, full-window listening experience that puts the artwork and audio characteristics at center stage.
@@ -135,7 +136,6 @@ import Layout from '../../layouts/Layout.astro';
     <!-- Feature 3: Library & macOS System Integration -->
     <section class="content-block feature-spotlight">
       <div class="spotlight-text">
-        <span class="eyebrow">Native Platform Citizen</span>
         <h2>Library Browsing & System Integration</h2>
         <p>
           Built completely in native SwiftUI and AppKit to feel right at home on macOS Sonoma and later, behaving like a first-party Apple utility.
@@ -159,7 +159,6 @@ import Layout from '../../layouts/Layout.astro';
     <!-- Supported Formats & Code Block -->
     <section class="content-block technical-details">
       <div class="section-heading">
-        <span class="eyebrow">Audio Engine</span>
         <h2>Supported Formats & Local Playback</h2>
         <p class="section-desc">
           Spindle decodes lossless and uncompressed audio directly using hardware decoders in CoreAudio and AVFoundation.

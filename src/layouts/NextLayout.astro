@@ -1,19 +1,30 @@
 ---
 import '../styles/next.css';
+import SectionRail from '../components/SectionRail.astro';
 
 interface Props {
   title: string;
   description?: string;
   activeNav?: 'index' | 'about' | 'projects' | 'articles' | 'favorites' | 'gear' | 'wallpapers';
   hideFooter?: boolean;
+  railTitle?: string;
+  railImage?: string;
+  railImagePosition?: string;
+  railColor?: string;
 }
 
 const {
   title,
-  description = 'Sha Razeek — Designer, developer, and hypermedia specialist.',
+  description = 'Sha Razeek — Architect, UI/UX designer, and full-stack developer.',
   activeNav,
   hideFooter = false,
+  railTitle,
+  railImage,
+  railImagePosition = '50% 60%',
+  railColor,
 } = Astro.props;
+
+const hasRail = Boolean(railTitle && railImage);
 
 const navLinks = [
   { key: 'index', href: '/', label: 'Home' },
@@ -100,7 +111,22 @@ const currentYear = new Date().getFullYear();
     </header>
 
     <main id="main-content">
-      <slot />
+      {hasRail ? (
+        <div class="mc-rail-shell">
+          <SectionRail
+            title={railTitle!}
+            image={railImage!}
+            imagePosition={railImagePosition}
+            color={railColor}
+            topOffset="var(--mc-header-h)"
+          />
+          <div class="mc-rail-main">
+            <slot />
+          </div>
+        </div>
+      ) : (
+        <slot />
+      )}
     </main>
 
     {!hideFooter && (
@@ -113,8 +139,8 @@ const currentYear = new Date().getFullYear();
                 <span>Sha Razeek</span>
               </a>
               <p class="mc-footer-tagline">
-                A self-taught designer and developer crafting hypermedia systems, tactile apps,
-                and mid-century digital spaces from Colombo.
+                Architect, UI/UX designer, and developer building web apps and thoughtful digital
+                spaces from Colombo.
               </p>
             </div>
 
@@ -143,7 +169,7 @@ const currentYear = new Date().getFullYear();
             <div class="mc-footer-col">
               <h3>Connect</h3>
               <ul class="mc-footer-list">
-                <li><a href="mailto:sharazeek@atomicmail.io">sharazeek@atomicmail.io</a></li>
+                <li><a href="mailto:sharaz@atomicmail.io">sharaz@atomicmail.io</a></li>
                 <li><a href="https://github.com/sha-razeek" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
                 <li><a href="/about#resume">Resume</a></li>
               </ul>

@@ -3,7 +3,48 @@
    ============================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Azeret+Mono:wght@300;400;500&display=swap');
-@import url('https://api.fontshare.com/v2/css?f[]=roundo@700,800,900&display=swap');
+
+/* Local MADE Evolve Sans Display Webfont */
+@font-face {
+  font-family: 'MADE Evolve Sans';
+  src: url('/fonts/made-evolve-sans/made_evolve_sans_thin-webfont.woff2') format('woff2'),
+       url('/fonts/made-evolve-sans/made_evolve_sans_thin-webfont.woff') format('woff');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MADE Evolve Sans';
+  src: url('/fonts/made-evolve-sans/made_evolve_sans_light-webfont.woff2') format('woff2'),
+       url('/fonts/made-evolve-sans/made_evolve_sans_light-webfont.woff') format('woff');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MADE Evolve Sans';
+  src: url('/fonts/made-evolve-sans/made_evolve_sans_regular-webfont.woff2') format('woff2'),
+       url('/fonts/made-evolve-sans/made_evolve_sans_regular-webfont.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MADE Evolve Sans';
+  src: url('/fonts/made-evolve-sans/made_evolve_sans_medium-webfont.woff2') format('woff2'),
+       url('/fonts/made-evolve-sans/made_evolve_sans_medium-webfont.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MADE Evolve Sans';
+  src: url('/fonts/made-evolve-sans/made_evolve_sans_bold-webfont.woff2') format('woff2'),
+       url('/fonts/made-evolve-sans/made_evolve_sans_bold-webfont.woff') format('woff');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* Maple Mono Webfont */
 @font-face {
@@ -75,9 +116,9 @@
   --border-color: rgba(74, 48, 32, 0.15);
   
   /* Typography */
-  --font-heading: 'Roundo', sans-serif;
-  --font-serif: 'Roundo', sans-serif;
-  --font-body: 'Figtree', sans-serif;
+  --font-heading: 'MADE Evolve Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'MADE Evolve Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Figtree', system-ui, -apple-system, sans-serif;
   --font-mono: 'Maple Mono', 'Azeret Mono', monospace;
   
   /* Spacing */

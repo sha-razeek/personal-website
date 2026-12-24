@@ -5,14 +5,18 @@ import { quizzes } from '../../data/quizzes';
 const sortedQuizzes = [...quizzes].sort((a, b) => b.id - a.id);
 ---
 
-<Layout title="Trivia" description="Bi-weekly quizzes on general knowledge and interesting facts">
+<Layout
+  title="Trivia"
+  description="Bi-weekly quizzes on general knowledge and interesting facts"
+  railTitle="Trivia"
+  railImage="/images/clay-trivia.webp"
+  railImagePosition="50% 55%"
+  railColor="#8B9E69"
+>
   <div class="modernist-grid">
     <section class="grid-section hero-modernist-page">
       <div class="hero-content">
-        <span class="hero-eyebrow">The Collective</span>
-        <h1 class="hero-title">
-          <span class="gradient-text">Trivia</span>
-        </h1>
+        <h1 class="mc-rail-sr-title">Trivia</h1>
         <p class="hero-description">
           Test your knowledge with these curated quizzes spanning science, history, culture, nature, and the peculiar corners of human knowledge.
         </p>

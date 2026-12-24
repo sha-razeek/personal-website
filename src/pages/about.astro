@@ -5,94 +5,77 @@ import { resumeData, education } from '../data/resume';
 const capabilities = [
   {
     index: '01',
-    title: 'Development',
-    description: 'Full-stack web development with modern frameworks, APIs, and cloud-native architectures.',
+    title: 'Web Development',
+    description: 'Full-stack applications, APIs, and fast, maintainable front-ends.',
   },
   {
     index: '02',
     title: 'UI/UX Design',
-    description: 'User-centred design with a keen focus on typography, motion, and visual systems.',
+    description: 'Clear interfaces, typography, and scalable design systems.',
   },
   {
     index: '03',
-    title: 'Hypermedia',
-    description: "Building interconnected digital experiences that make proper use of the web's native linking capabilities.",
+    title: 'Workflow Automation',
+    description: 'Office add-ins and custom tools that streamline research delivery.',
   },
   {
     index: '04',
-    title: 'Creative Tech',
-    description: 'Exploring the boundaries between art, music, and technology through interactive projects.',
+    title: 'Digital Media',
+    description: 'Graphics, marketing collateral, video production, and interactive builds.',
   },
 ];
 
 const competencies = [
-  'Microsoft 365 Automation',
-  'Digital Graphics',
   'UI/UX Design',
-  'Data Analysis',
-  'Video Production',
-  'Hypermedia Systems',
-  'Process Automation',
-  'Full-Stack Web Development',
+  'Full-Stack Development',
   'Design Systems',
+  'Microsoft 365 Automation',
+  'Front-End Architecture',
+  'Process Automation',
+  'Data Analysis',
   'Digital Publishing',
+  'Digital Graphics',
+  'Video Production',
 ];
 ---
 
 <NextLayout
   title="About"
-  description="About Sha Razeek — Designer, developer, hypermedia specialist, and career history."
+  description="About Sha Razeek — Architect, UI/UX designer, and full-stack developer."
   activeNav="about"
+  railTitle="About"
+  railImage="/images/clay-about.webp"
+  railImagePosition="50% 60%"
+  railColor="#B9C6AA"
 >
-  <section class="mc-page-hero">
-    <div class="mc-container mc-about-hero">
-      <div>
-        <span class="mc-eyebrow">Profile &amp; Career</span>
-        <h1 class="mc-page-title">About</h1>
-        <p class="mc-about-lead">
-          I'm Sha Razeek, a developer, hypermedia specialist, and UI/UX designer with the better part
-          of two decades under my belt, spanning full-stack web development, video production, digital publishing,
-          and creative technology.
-        </p>
-        <p class="mc-about-text">
-          With a background in statistics and computer science and a penchant for all things beautiful in digital
-          design, I've treaded the intersection of technology and design, building digital experiences
-          that are every bit as elegant as they are functional.
-        </p>
-        <p class="mc-about-text">
-          Nowadays, I concentrate on hypermedia systems, web development, and the art of crafting
-          interfaces that channel the optimism and refinement of mid-century modern design, all whilst
-          leveraging contemporary web standards.
-        </p>
+      <section class="mc-page-hero">
+        <div class="mc-container mc-about-hero">
+          <div class="mc-about-intro">
+            <h1 class="mc-rail-sr-title">About</h1>
+            <p class="mc-about-lead">
+              Architect, UI/UX designer, and full-stack developer with nearly 20 years of experience
+              building web applications, automation tools, and design systems.
+            </p>
+            <p class="mc-about-text">
+              I hold a B.Sc. (Hons) in Statistics with Computer Science from the University of Colombo.
+              I currently lead the UI/UX Practice and manage the Asset Management and Private Markets
+              vertical at Acuity Analytics in Colombo.
+            </p>
 
-        <div class="mc-about-actions mc-no-print">
-          <a href="mailto:sharazeek@atomicmail.io" class="mc-btn mc-btn--solid">Contact Me →</a>
-          <button type="button" class="mc-btn" onclick="window.print()">Print / Save Resume</button>
-          <a href="/projects" class="mc-btn">See Projects</a>
+            <div class="mc-about-actions mc-no-print">
+              <a href="mailto:sharaz@atomicmail.io" class="mc-btn mc-btn--solid">Contact Me →</a>
+              <button type="button" class="mc-btn" onclick="window.print()">Print / Save Resume</button>
+              <a href="/projects" class="mc-btn">See Projects</a>
+            </div>
+          </div>
         </div>
-      </div>
-
-      <div class="mc-portrait-wrap">
-        <div class="mc-portrait-halo" aria-hidden="true"></div>
-        <img
-          src="/images/me.webp"
-          alt="Sha Razeek"
-          class="mc-portrait-img"
-          width="360"
-          height="360"
-          fetchpriority="high"
-          decoding="async"
-        />
-      </div>
-    </div>
-  </section>
+      </section>
 
   <!-- What I Do -->
   <section class="mc-band">
     <div class="mc-container">
       <div class="mc-section-head mc-reveal">
         <div>
-          <span class="mc-eyebrow">Capabilities</span>
           <h2 class="mc-section-title">What I Do</h2>
         </div>
       </div>
@@ -114,7 +97,6 @@ const competencies = [
     <div class="mc-container">
       <div class="mc-section-head mc-reveal">
         <div>
-          <span class="mc-eyebrow">Experience</span>
           <h2 class="mc-section-title">Career Path</h2>
         </div>
       </div>
@@ -168,24 +150,26 @@ const competencies = [
 
 <style>
   .mc-about-hero {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: clamp(2.5rem, 5vw, 5rem);
-    align-items: center;
+    display: block;
+  }
+
+  .mc-about-intro {
+    max-width: 46rem;
   }
 
   .mc-about-lead {
-    margin-top: 1.5rem;
-    font-size: clamp(1.1rem, 1rem + 0.4vw, 1.32rem);
-    font-weight: 500;
-    line-height: 1.58;
+    margin-top: 1.15rem;
+    font-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.55rem);
+    font-weight: 600;
+    line-height: 1.48;
     color: var(--mc-ink);
   }
 
   .mc-about-text {
-    margin-top: 1rem;
+    margin-top: 0.9rem;
+    font-size: 1.05rem;
     color: var(--mc-ink-muted);
-    line-height: 1.7;
+    line-height: 1.65;
   }
 
   .mc-about-actions {
@@ -193,33 +177,6 @@ const competencies = [
     flex-wrap: wrap;
     gap: 0.7rem;
     margin-top: 2rem;
-  }
-
-  .mc-portrait-wrap {
-    position: relative;
-    display: grid;
-    place-items: center;
-    padding: 1.5rem;
-  }
-
-  .mc-portrait-halo {
-    position: absolute;
-    inset: 4%;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, rgba(236, 198, 97, 0.38), rgba(123, 184, 154, 0.36) 70%);
-  }
-
-  .mc-portrait-img {
-    position: relative;
-    z-index: 1;
-    width: min(100%, 340px);
-    height: auto;
-    aspect-ratio: 1;
-    object-fit: cover;
-    object-position: center top;
-    border-radius: 50%;
-    border: 6px solid var(--mc-surface);
-    box-shadow: var(--mc-shadow-lift);
   }
 
   .mc-cap-grid {
