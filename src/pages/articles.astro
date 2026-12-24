@@ -1,0 +1,254 @@
+---
+import NextLayout from '../layouts/NextLayout.astro';
+import { musicArticles } from '../data/music';
+
+const lead = musicArticles[0];
+const rest = musicArticles.slice(1);
+---
+
+<NextLayout
+  title="Articles"
+  description="Essays on music, global genres, Ruby, and AI by Sha Razeek."
+  activeNav="articles"
+>
+  <section class="mc-page-hero">
+    <div class="mc-container">
+      <span class="mc-eyebrow">Essays &amp; Sound</span>
+      <h1 class="mc-page-title">Articles</h1>
+      <p class="mc-page-lead">
+        Long-form writing on Indonesian dangdut, Japanese enka and city pop, Ruby, and building software with AI.
+      </p>
+
+      <div class="mc-tabs mc-art-tabs" role="group" aria-label="Filter articles">
+        <button type="button" class="mc-tab" data-art-filter="all" aria-pressed="true">All ({musicArticles.length})</button>
+        <button type="button" class="mc-tab" data-art-filter="music" aria-pressed="false">Music &amp; Culture</button>
+        <button type="button" class="mc-tab" data-art-filter="tech" aria-pressed="false">Technology</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mc-band">
+    <div class="mc-container">
+      <a
+        href={`/blog/${lead.slug}`}
+        class="mc-lead-essay mc-reveal"
+        data-art-card
+        data-topic={lead.genre === 'Tech' ? 'tech' : 'music'}
+      >
+        <div class="mc-lead-media">
+          {lead.heroImage && <img src={lead.heroImage} alt={lead.title} fetchpriority="high" decoding="async" />}
+        </div>
+        <div class="mc-lead-body">
+          <span class="mc-meta mc-meta--coral">{lead.genre} · {lead.date}</span>
+          <h2>{lead.title}</h2>
+          <p>{lead.excerpt}</p>
+          <span class="mc-meta">{lead.tags.join(' · ')}</span>
+          <span class="mc-read-link">Read Essay →</span>
+        </div>
+      </a>
+
+      <div class="mc-art-grid">
+        {rest.map((article) => (
+          <a
+            href={`/blog/${article.slug}`}
+            class="mc-art-card mc-reveal"
+            data-art-card
+            data-topic={article.genre === 'Tech' ? 'tech' : 'music'}
+          >
+            <div class="mc-art-media">
+              {article.heroImage && <img src={article.heroImage} alt={article.title} loading="lazy" decoding="async" />}
+            </div>
+            <div class="mc-art-body">
+              <span class="mc-meta mc-meta--accent">{article.genre} · {article.date}</span>
+              <h3>{article.title}</h3>
+              <p>{article.excerpt}</p>
+              <span class="mc-read-link">Read Essay →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mc-band mc-band--cream">
+    <div class="mc-container mc-radio-card mc-reveal">
+      <div class="mc-radio-media">
+        <img src="/images/radio.webp" alt="Transistor Radio" loading="lazy" decoding="async" />
+      </div>
+      <div class="mc-radio-copy">
+        <span class="mc-eyebrow">Companion Listening</span>
+        <h2 class="mc-section-title">Transistor Radio</h2>
+        <p>Pair your reading with live radio from Jakarta, Tokyo, London, and beyond.</p>
+        <a href="/music/transistor" class="mc-btn mc-btn--solid">Launch Transistor →</a>
+      </div>
+    </div>
+  </section>
+</NextLayout>
+
+<style>
+  .mc-art-tabs { margin-top: 2rem; }
+
+  .mc-lead-essay {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    background: var(--mc-surface);
+    border: 1px solid var(--mc-line);
+    border-radius: var(--mc-radius-lg);
+    overflow: hidden;
+    text-decoration: none;
+    box-shadow: var(--mc-shadow-soft);
+    margin-bottom: 1.75rem;
+    transition: transform var(--mc-t-med), box-shadow var(--mc-t-med);
+  }
+
+  .mc-lead-essay:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--mc-shadow-lift);
+  }
+
+  .mc-lead-media {
+    min-height: 320px;
+    overflow: hidden;
+    background: var(--mc-wash);
+  }
+
+  .mc-lead-media img,
+  .mc-art-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: scale 520ms var(--mc-ease);
+  }
+
+  .mc-lead-essay:hover img,
+  .mc-art-card:hover img {
+    scale: 1.04;
+  }
+
+  .mc-lead-body {
+    padding: clamp(1.75rem, 3.5vw, 2.75rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.85rem;
+  }
+
+  .mc-lead-body h2 {
+    font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+    font-weight: 800;
+  }
+
+  .mc-lead-body p,
+  .mc-art-body p {
+    color: var(--mc-ink-muted);
+    font-size: 0.96rem;
+    line-height: 1.62;
+  }
+
+  .mc-art-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .mc-art-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--mc-surface);
+    border: 1px solid var(--mc-line);
+    border-radius: var(--mc-radius-lg);
+    overflow: hidden;
+    text-decoration: none;
+    box-shadow: var(--mc-shadow-soft);
+    transition: transform var(--mc-t-med), box-shadow var(--mc-t-med);
+  }
+
+  .mc-art-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--mc-shadow-lift);
+  }
+
+  .mc-art-media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--mc-wash);
+  }
+
+  .mc-art-body {
+    padding: 1.5rem 1.65rem 1.7rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.65rem;
+  }
+
+  .mc-art-body h3 {
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  .mc-read-link {
+    margin-top: auto;
+    padding-top: 0.45rem;
+    font-family: var(--mc-font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--mc-ink);
+  }
+
+  .mc-radio-card {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(1.75rem, 4vw, 3.25rem);
+    align-items: center;
+  }
+
+  .mc-radio-media {
+    border-radius: var(--mc-radius-lg);
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    box-shadow: var(--mc-shadow-soft);
+  }
+
+  .mc-radio-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .mc-radio-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  .mc-radio-copy p {
+    color: var(--mc-ink-muted);
+    max-width: 30rem;
+  }
+
+  @media (max-width: 820px) {
+    .mc-lead-essay, .mc-art-grid, .mc-radio-card { grid-template-columns: 1fr; }
+    .mc-lead-media { min-height: 220px; }
+  }
+</style>
+
+<script>
+  const btns = document.querySelectorAll('[data-art-filter]');
+  const cards = document.querySelectorAll('[data-art-card]');
+  const apply = (t) => {
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.artFilter === t)));
+    cards.forEach((c) => { c.hidden = !(t === 'all' || c.dataset.topic === t); });
+  };
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const t = b.dataset.artFilter || 'all';
+    const red = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!red && typeof document.startViewTransition === 'function') document.startViewTransition(() => apply(t));
+    else apply(t);
+  }));
+</script>

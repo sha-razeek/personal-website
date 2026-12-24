@@ -16,13 +16,13 @@ const {
 } = Astro.props;
 
 const navLinks = [
-  { key: 'index', href: '/next', label: 'Home' },
-  { key: 'about', href: '/next/about', label: 'About' },
-  { key: 'projects', href: '/next/projects', label: 'Projects' },
-  { key: 'articles', href: '/next/articles', label: 'Articles' },
-  { key: 'favorites', href: '/next/favorites', label: 'Favorites' },
-  { key: 'gear', href: '/next/gear', label: 'Gear' },
-  { key: 'wallpapers', href: '/next/wallpapers', label: 'Wallpapers' },
+  { key: 'index', href: '/', label: 'Home' },
+  { key: 'about', href: '/about', label: 'About' },
+  { key: 'projects', href: '/projects', label: 'Projects' },
+  { key: 'articles', href: '/articles', label: 'Articles' },
+  { key: 'favorites', href: '/favorites', label: 'Favorites' },
+  { key: 'gear', href: '/gear', label: 'Gear' },
+  { key: 'wallpapers', href: '/wallpapers', label: 'Wallpapers' },
 ] as const;
 
 const currentYear = new Date().getFullYear();
@@ -55,7 +55,7 @@ const currentYear = new Date().getFullYear();
 
     <header class="mc-header">
       <div class="mc-header-inner">
-        <a href="/next" class="mc-brand">
+        <a href="/" class="mc-brand">
           <span class="mc-brand-mark" aria-hidden="true"></span>
           <span>Sha Razeek</span>
         </a>
@@ -73,7 +73,6 @@ const currentYear = new Date().getFullYear();
         </nav>
 
         <div class="mc-header-actions">
-          <a href="/" class="mc-classic-link">Classic ↗</a>
           <button
             class="mc-menu-btn"
             type="button"
@@ -97,11 +96,6 @@ const currentYear = new Date().getFullYear();
             <span aria-hidden="true">→</span>
           </a>
         ))}
-        <div class="mc-mobile-sep" role="separator"></div>
-        <a href="/" class="mc-mobile-link">
-          <span>Classic Site</span>
-          <span aria-hidden="true">↗</span>
-        </a>
       </nav>
     </header>
 
@@ -114,7 +108,7 @@ const currentYear = new Date().getFullYear();
         <div class="mc-container">
           <div class="mc-footer-grid">
             <div>
-              <a href="/next" class="mc-footer-brand">
+              <a href="/" class="mc-footer-brand">
                 <span class="mc-brand-mark" aria-hidden="true"></span>
                 <span>Sha Razeek</span>
               </a>
@@ -151,14 +145,13 @@ const currentYear = new Date().getFullYear();
               <ul class="mc-footer-list">
                 <li><a href="mailto:sharazeek@atomicmail.io">sharazeek@atomicmail.io</a></li>
                 <li><a href="https://github.com/sha-razeek" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
-                <li><a href="/next/about#resume">Resume</a></li>
+                <li><a href="/about#resume">Resume</a></li>
               </ul>
             </div>
           </div>
 
           <div class="mc-footer-bottom">
             <span>© {currentYear} Sha Razeek</span>
-            <a href="/">Switch to Classic Site ↗</a>
           </div>
         </div>
       </footer>

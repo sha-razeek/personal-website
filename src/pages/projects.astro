@@ -1,264 +1,424 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import NextLayout from '../layouts/NextLayout.astro';
+import { portfolioItems } from '../data/portfolio';
+
+const mapCat = (slug: string) => {
+  if (slug === 'spindle') return 'macos';
+  if (slug === 'slifa-magazine') return 'editorial';
+  return 'web';
+};
+
+const mapUrl = (slug: string) => {
+  if (slug === 'transistor-radio') return { url: '/music/transistor', label: 'Open Transistor' };
+  if (slug === 'broadcast') return { url: '/projects/broadcast', label: 'Open Broadcast' };
+  if (slug === 'spindle') return { url: '/projects/spindle', label: 'View Spindle' };
+  return { url: `/portfolio/${slug}`, label: 'Full Case Study' };
+};
+
+const works = [
+  ...portfolioItems.map((item) => {
+    const launch = mapUrl(item.slug);
+    return {
+      id: item.slug,
+      title: item.title,
+      tagline: item.tagline,
+      description: item.description,
+      category: mapCat(item.slug),
+      status: item.slug === 'spindle' ? 'In Development' : item.slug === 'slifa-magazine' ? 'Published' : 'Live',
+      year: item.details.year,
+      tags: item.tags,
+      image: item.image,
+      launchUrl: launch.url,
+      launchLabel: launch.label,
+      details: item.details,
+    };
+  }),
+  {
+    id: 'elevation-visualizer',
+    title: '3D Elevation Visualizer',
+    tagline: 'An interactive WebGL Earth terrain model',
+    description: 'High-fidelity 3D terrain visualizer utilizing global elevation heightmaps. Exaggerate mountain ranges and explore famous peaks and trenches.',
+    category: 'experiment',
+    status: 'Lab',
+    year: '2026',
+    tags: ['Three.js', 'WebGL', 'Cartography'],
+    image: '/images/clay-projects.webp',
+    launchUrl: '/experiments/elevation',
+    launchLabel: 'Launch Experiment',
+    details: {
+      role: 'Solo Developer & Designer',
+      year: '2026',
+      tools: ['Three.js', 'WebGL', 'JavaScript', 'Elevation Heightmaps'],
+      overview: 'An experimental sandbox for testing performance-heavy 3D graphics, elevation gradients, and smooth orbital camera controls.',
+      features: [
+        'Interactive 3D Earth globe with real heightmap displacement',
+        'Adjustable elevation exaggeration slider',
+        'Dynamic topographic color ramping',
+        'Smooth pan, zoom, and rotate camera controls',
+      ],
+    },
+  },
+];
+
+const spindleShots = [
+  { id: 'vinyl-drawer', label: '3D Vinyl Drawer', src: '/images/spindle/vinyl-drawer.webp', caption: 'Perspective-tilted album sleeves that feel physical and effortless to browse.' },
+  { id: 'albums-grid', label: 'Albums Grid', src: '/images/spindle/albums-grid.webp', caption: 'Clean artwork-first grid reading straight from your local Apple Music Library.' },
+  { id: 'now-playing', label: 'Now Playing', src: '/images/spindle/now-playing.webp', caption: 'Spinning LP playback paired with a high-resolution RMS waveform spectrogram seeker.' },
+  { id: 'app-icon', label: 'App Icon', src: '/images/spindle/app-icon.webp', caption: 'Custom turntable icon crafted for macOS docks.' },
+];
+
+const worksJson = JSON.stringify(works);
 ---
 
-<Layout title="Projects" description="Featured projects and experiments by Sha Razeek">
-  <div class="modernist-grid">
-    <section class="grid-section hero-modernist-page">
-      <div class="hero-content">
-        <span class="hero-eyebrow">The Laboratory</span>
-        <h1 class="hero-title">
-          <span class="gradient-text">Projects</span>
-        </h1>
-        <p class="hero-description">
-          Things I've built, experiments, and ongoing work in the digital realm.
-        </p>
-      </div>
-    </section>
+<NextLayout
+  title="Projects"
+  description="Web apps, native macOS software, editorial publishing, and WebGL experiments by Sha Razeek."
+  activeNav="projects"
+>
+  <section class="mc-page-hero">
+    <div class="mc-container">
+      <span class="mc-eyebrow">The Workshop</span>
+      <h1 class="mc-page-title">Projects</h1>
+      <p class="mc-page-lead">
+        Live web apps, native macOS builds, editorial publications, and 3D lab studies.
+      </p>
 
-    <div class="projects-content">
-      <div class="projects-modern-grid stagger">
-        <!-- Transistor Radio -->
-        <a href="/music/transistor" class="project-item">
-          <div class="project-visual">
-            <img src="/images/radio.png" alt="Transistor Radio" class="project-img" />
-          </div>
-          <div class="project-info">
-            <div class="project-meta">
-              <span class="tag tag--coral">Live</span>
-              <span class="tech-stack">JS • Web Audio</span>
-            </div>
-            <h3>Transistor Radio</h3>
-            <p>A properly good wireless for the modern age. Search and tune into online radio stations from every corner of the globe.</p>
-            <span class="project-link">Open Transistor →</span>
-          </div>
-        </a>
-
-        <!-- Broadcast -->
-        <a href="/projects/broadcast" class="project-item">
-          <div class="project-visual">
-            <img src="/images/tv.png" alt="Broadcast TV" class="project-img" />
-          </div>
-          <div class="project-info">
-            <div class="project-meta">
-              <span class="tag tag--coral">Live</span>
-              <span class="tech-stack">JS • HLS.js</span>
-            </div>
-            <h3>Broadcast</h3>
-            <p>Global telly, properly delivered. Search and tune into thousands of live television channels from across the world.</p>
-            <span class="project-link">Open Broadcast →</span>
-          </div>
-        </a>
-
-        <!-- Spindle -->
-        <a href="/projects/spindle" class="project-item">
-          <div class="project-visual">
-            <img src="/images/spindle.png" alt="Spindle macOS App" class="project-img" />
-          </div>
-          <div class="project-info">
-            <div class="project-meta">
-              <span class="tag tag--mustard">In Development</span>
-              <span class="tech-stack">Swift • SwiftUI • macOS</span>
-            </div>
-            <h3>Spindle</h3>
-            <p>A fast, tactile native macOS music player with physical 3D vinyl sleeve browsing, Catmull-Rom spectrogram seeker, and zero-storage-duplication Apple Music library integration.</p>
-            <span class="project-link">View Project →</span>
-          </div>
-        </a>
-
-        <div class="jet-line"><span>✦✦✦</span></div>
-
-        <!-- More coming soon -->
-        <div class="project-item project-item--coming">
-          <div class="project-visual project-visual--empty">
-            <span class="project-icon">✦</span>
-          </div>
-          <div class="project-info">
-            <h3>More Projects Coming Soon</h3>
-            <p>New experiments and builds are always in progress. Check back for updates.</p>
-          </div>
-        </div>
+      <div class="mc-tabs mc-proj-tabs" role="group" aria-label="Filter projects">
+        <button type="button" class="mc-tab" data-proj-filter="all" aria-pressed="true">All ({works.length})</button>
+        <button type="button" class="mc-tab" data-proj-filter="web" aria-pressed="false">Web Apps</button>
+        <button type="button" class="mc-tab" data-proj-filter="macos" aria-pressed="false">macOS</button>
+        <button type="button" class="mc-tab" data-proj-filter="editorial" aria-pressed="false">Editorial</button>
+        <button type="button" class="mc-tab" data-proj-filter="experiment" aria-pressed="false">Experiments</button>
       </div>
     </div>
-  </div>
-</Layout>
+  </section>
+
+  <section class="mc-band">
+    <div class="mc-container">
+      <div class="mc-proj-grid">
+        {works.map((work) => (
+          <article class="mc-proj-card mc-reveal" data-proj-card data-cat={work.category}>
+            <div class={`mc-proj-media ${work.id === 'spindle' ? 'is-contain' : ''}`}>
+              <img src={work.image} alt={work.title} loading="lazy" decoding="async" />
+            </div>
+            <div class="mc-proj-body">
+              <div class="mc-proj-meta">
+                <span class="mc-meta mc-meta--coral">{work.status}</span>
+                <span class="mc-meta">{work.year}</span>
+              </div>
+              <h2>{work.title}</h2>
+              <p class="mc-proj-tagline">{work.tagline}</p>
+              <p class="mc-proj-desc">{work.description}</p>
+              <p class="mc-meta">{work.tags.join(' · ')}</p>
+              <div class="mc-proj-actions">
+                <a href={work.launchUrl} class="mc-btn mc-btn--solid mc-btn--sm">{work.launchLabel} →</a>
+                <button type="button" class="mc-btn mc-btn--sm" data-open-case={work.id}>Quick Case Study</button>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Inside Spindle Showcase -->
+  <section class="mc-band mc-band--forest">
+    <div class="mc-container">
+      <div class="mc-section-head mc-reveal">
+        <div>
+          <span class="mc-eyebrow" style="color: var(--mc-butter);">Featured Build</span>
+          <h2 class="mc-section-title">Inside Spindle</h2>
+        </div>
+        <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+          <a href="/projects/spindle" class="mc-btn mc-btn--on-dark mc-btn--sm">Full Page →</a>
+          <a href="https://github.com/sha-razeek/spindle" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn--coral mc-btn--sm">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="mc-spindle-frame mc-reveal">
+        {spindleShots.map((shot, i) => (
+          <img
+            src={shot.src}
+            alt={`Spindle — ${shot.label}`}
+            class={`mc-spindle-img ${i === 0 ? 'is-active' : ''}`}
+            data-spindle-slide={shot.id}
+            loading="lazy"
+          />
+        ))}
+      </div>
+      <p class="mc-spindle-cap" id="mc-spindle-cap">{spindleShots[0].caption}</p>
+
+      <div class="mc-spindle-thumbs" role="tablist" aria-label="Spindle screenshots">
+        {spindleShots.map((shot, i) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            class={`mc-thumb ${i === 0 ? 'is-active' : ''}`}
+            data-spindle-thumb={shot.id}
+            data-caption={shot.caption}
+          >
+            <img src={shot.src} alt="" loading="lazy" />
+            <span>{shot.label}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <dialog id="mc-case-dialog" class="mc-dialog" aria-labelledby="mc-case-title">
+    <div class="mc-dialog-head">
+      <div>
+        <span class="mc-meta mc-meta--accent" id="mc-case-sub">Case Study</span>
+        <h2 id="mc-case-title">Project</h2>
+      </div>
+      <button type="button" class="mc-dialog-close" data-close-case aria-label="Close case study">×</button>
+    </div>
+    <div class="mc-dialog-body" id="mc-case-body"></div>
+  </dialog>
+</NextLayout>
 
 <style>
-  .modernist-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    padding-bottom: 4rem;
+  .mc-proj-tabs {
+    margin-top: 2rem;
   }
 
-  .grid-section {
-    width: 100%;
-  }
-
-  .hero-modernist-page {
-    padding: 2rem 0 3rem;
-  }
-
-  .hero-eyebrow {
-    display: block;
-    font-family: var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    font-size: 0.8rem;
-    color: var(--accent-primary);
-    margin-bottom: 1rem;
-  }
-
-  .hero-title {
-    font-family: var(--font-serif);
-    font-size: clamp(3.5rem, 10vw, 8rem);
-    line-height: 0.85;
-    font-weight: 900;
-    color: var(--color-brown);
-    text-transform: uppercase;
-    margin-bottom: 1.5rem;
-  }
-
-  .gradient-text {
-    background: linear-gradient(
-      135deg, 
-      var(--color-brown) 0%, 
-      var(--accent-primary) 25%, 
-      var(--accent-secondary) 50%, 
-      var(--accent-primary) 75%, 
-      var(--color-brown) 100%
-    );
-    background-size: 400% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: shimmeryText 12s linear infinite;
-    display: inline-block;
-  }
-
-  @keyframes shimmeryText {
-    0% { background-position: 0% 50%; }
-    100% { background-position: 400% 50%; }
-  }
-
-  .hero-description {
-    font-size: 1.1rem;
-    line-height: 1.5;
-    color: var(--text-secondary);
-    max-width: 600px;
-  }
-
-  .projects-content {
-    max-width: 1000px;
-  }
-
-  .projects-modern-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 2.5rem;
-  }
-
-  .project-item {
+  .mc-proj-grid {
     display: grid;
-    grid-template-columns: 240px 1fr;
-    gap: 2.5rem;
-    text-decoration: none;
-    color: inherit;
-    transition: transform var(--transition-medium);
-    align-items: center;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
   }
 
-  .project-item:hover {
-    transform: translateX(8px);
-  }
-
-  .project-visual {
-    width: 100%;
-    aspect-ratio: 16/10;
-    border-radius: var(--radius-sm);
+  .mc-proj-card {
     display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-direction: column;
+    background: var(--mc-surface);
+    border: 1px solid var(--mc-line);
+    border-radius: var(--mc-radius-lg);
     overflow: hidden;
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--mc-shadow-soft);
+    transition: transform var(--mc-t-med), box-shadow var(--mc-t-med);
   }
 
-  .project-visual--empty {
-    background: var(--bg-secondary);
-    border: 1px dashed var(--border-color);
-    box-shadow: none;
+  .mc-proj-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--mc-shadow-lift);
   }
 
-  .project-icon {
-    font-size: 4rem;
-    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.15));
+  .mc-proj-media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--mc-wash);
   }
 
-  .project-img {
+  .mc-proj-media.is-contain {
+    padding: 1.5rem;
+    background: linear-gradient(145deg, #EEF3F0, #DCECE3);
+  }
+
+  .mc-proj-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform var(--transition-medium);
+    transition: scale 520ms var(--mc-ease);
   }
 
-  .project-item:hover .project-img {
-    transform: scale(1.05);
+  .mc-proj-media.is-contain img {
+    object-fit: contain;
   }
 
-  .project-info h3 {
-    font-family: var(--font-serif);
-    font-size: 1.8rem;
-    text-transform: uppercase;
-    color: var(--color-brown);
-    margin-bottom: 0.75rem;
-    line-height: 1.1;
+  .mc-proj-card:hover .mc-proj-media img {
+    scale: 1.04;
   }
 
-  .project-info p {
-    font-size: 1.05rem;
-    line-height: 1.6;
-    margin-bottom: 1.25rem;
-    max-width: 600px;
-  }
-
-  .project-meta {
+  .mc-proj-body {
+    padding: 1.65rem 1.75rem 1.85rem;
     display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.65rem;
+  }
+
+  .mc-proj-meta {
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 1rem;
-    margin-bottom: 1rem;
   }
 
-  .tech-stack {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--color-warm-gray);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+  .mc-proj-body h2 {
+    font-size: 1.65rem;
+    font-weight: 800;
   }
 
-  .project-link {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--accent-primary);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+  .mc-proj-tagline {
     font-weight: 600;
+    color: #2f6f52;
+    font-size: 0.96rem;
   }
 
-  .project-item--coming {
-    opacity: 0.7;
+  .mc-proj-desc {
+    color: var(--mc-ink-muted);
+    font-size: 0.94rem;
+    line-height: 1.6;
   }
 
-  @media (max-width: 768px) {
-    .project-item {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-    .project-item:hover {
-      transform: translateY(-4px);
-    }
-    .project-visual {
-      aspect-ratio: 16/9;
-    }
+  .mc-proj-actions {
+    margin-top: auto;
+    padding-top: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .mc-spindle-frame {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--mc-radius-lg);
+    overflow: hidden;
+    background: #101b16;
+    border: 1px solid var(--mc-line-dark);
+  }
+
+  .mc-spindle-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 400ms var(--mc-ease);
+    pointer-events: none;
+  }
+
+  .mc-spindle-img.is-active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mc-spindle-cap {
+    text-align: center;
+    color: var(--mc-ink-on-dark-muted);
+    margin: 1.15rem 0 1.25rem;
+    font-size: 0.96rem;
+  }
+
+  .mc-spindle-thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.85rem;
+  }
+
+  .mc-thumb {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.4rem;
+    border-radius: var(--mc-radius-md);
+    border: 1.5px solid var(--mc-line-dark);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--mc-ink-on-dark-muted);
+    cursor: pointer;
+    font-family: var(--mc-font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    transition: border-color var(--mc-t-fast), color var(--mc-t-fast);
+  }
+
+  .mc-thumb img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: calc(var(--mc-radius-md) - 6px);
+  }
+
+  .mc-thumb.is-active {
+    border-color: var(--mc-butter);
+    color: var(--mc-ink-on-dark);
+  }
+
+  #mc-case-body :global(.mc-case-img) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--mc-radius-md);
+    margin-bottom: 1.2rem;
+  }
+
+  #mc-case-body :global(.mc-case-meta) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: var(--mc-radius-sm);
+    background: var(--mc-wash);
+    margin-bottom: 1.2rem;
+  }
+
+  #mc-case-body :global(.mc-case-features) {
+    margin: 0.5rem 0 1.4rem;
+    padding-left: 1.2rem;
+    color: var(--mc-ink-muted);
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  @media (max-width: 820px) {
+    .mc-proj-grid { grid-template-columns: 1fr; }
+    .mc-spindle-thumbs { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
+
+<script define:vars={{ worksJson }}>
+  const data = JSON.parse(worksJson);
+
+  const btns = document.querySelectorAll('[data-proj-filter]');
+  const cards = document.querySelectorAll('[data-proj-card]');
+  const apply = (f) => {
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.projFilter === f)));
+    cards.forEach((c) => { c.hidden = !(f === 'all' || c.dataset.cat === f); });
+  };
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.projFilter || 'all';
+    const red = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!red && typeof document.startViewTransition === 'function') document.startViewTransition(() => apply(f));
+    else apply(f);
+  }));
+
+  const thumbs = document.querySelectorAll('[data-spindle-thumb]');
+  const slides = document.querySelectorAll('[data-spindle-slide]');
+  const cap = document.getElementById('mc-spindle-cap');
+  thumbs.forEach((t) => t.addEventListener('click', () => {
+    const id = t.dataset.spindleThumb;
+    thumbs.forEach((x) => { const a = x === t; x.classList.toggle('is-active', a); x.setAttribute('aria-selected', String(a)); });
+    slides.forEach((s) => s.classList.toggle('is-active', s.dataset.spindleSlide === id));
+    if (cap && t.dataset.caption) cap.textContent = t.dataset.caption;
+  }));
+
+  const dialog = document.getElementById('mc-case-dialog');
+  const titleEl = document.getElementById('mc-case-title');
+  const subEl = document.getElementById('mc-case-sub');
+  const bodyEl = document.getElementById('mc-case-body');
+  const esc = (s) => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+
+  document.querySelectorAll('[data-open-case]').forEach((btn) => btn.addEventListener('click', () => {
+    const item = data.find((w) => w.id === btn.dataset.openCase);
+    if (!item || !dialog || !titleEl || !subEl || !bodyEl) return;
+    titleEl.textContent = item.title;
+    subEl.textContent = `${item.status} · ${item.details.year}`;
+    bodyEl.innerHTML = `
+      ${item.image ? `<img src="${esc(item.image)}" alt="${esc(item.title)}" class="mc-case-img" />` : ''}
+      <div class="mc-case-meta">
+        <div><span class="mc-meta">Role</span><br /><strong>${esc(item.details.role)}</strong></div>
+        <div><span class="mc-meta">Tools</span><br /><strong>${esc(item.details.tools.join(', '))}</strong></div>
+      </div>
+      <p style="margin-bottom:1.1rem; line-height:1.65;">${esc(item.details.overview)}</p>
+      <span class="mc-meta">Highlights</span>
+      <ul class="mc-case-features">${item.details.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+      <a href="${esc(item.launchUrl)}" class="mc-btn mc-btn--solid">${esc(item.launchLabel)} →</a>
+    `;
+    dialog.showModal();
+  }));
+  dialog?.querySelector('[data-close-case]')?.addEventListener('click', () => dialog.close());
+  dialog?.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+</script>

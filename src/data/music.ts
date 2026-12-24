@@ -18,7 +18,7 @@ export const musicArticles: MusicArticle[] = [
     genre: 'Dangdut',
     tags: ['Indonesia', 'Folk', 'Culture'],
     heroColor: 'linear-gradient(135deg, #F4A261, #E76F51)',
-    heroImage: '/images/dangdut.png',
+    heroImage: '/images/dangdut.webp',
   },
   {
     slug: 'ruby-llm',
@@ -28,7 +28,7 @@ export const musicArticles: MusicArticle[] = [
     genre: 'Tech',
     tags: ['Ruby', 'LLM', 'AI', 'Code'],
     heroColor: 'linear-gradient(135deg, #CC342D, #E76F51)',
-    heroImage: '/images/ruby-llm.png',
+    heroImage: '/images/ruby-llm.webp',
   },
   {
     slug: 'ai-augmentation',
@@ -38,7 +38,7 @@ export const musicArticles: MusicArticle[] = [
     genre: 'Tech',
     tags: ['AI', 'Software', 'Productivity'],
     heroColor: 'linear-gradient(135deg, #3D405B, #2A9D8F)',
-    heroImage: '/images/ai-augmentation.png',
+    heroImage: '/images/ai-augmentation.webp',
   },
   {
     slug: 'enka',
@@ -48,7 +48,7 @@ export const musicArticles: MusicArticle[] = [
     genre: 'Enka',
     tags: ['Japan', 'Traditional', 'Ballad'],
     heroColor: 'linear-gradient(135deg, #264653, #2A9D8F)',
-    heroImage: '/images/enka.png',
+    heroImage: '/images/enka.webp',
   },
   {
     slug: 'city-pop',
@@ -58,6 +58,6 @@ export const musicArticles: MusicArticle[] = [
     genre: 'City Pop',
     tags: ['Japan', '1980s', 'Funk', 'Disco'],
     heroColor: 'linear-gradient(135deg, #E76F51, #E9C46A)',
-    heroImage: '/images/city-pop-hero.png',
+    heroImage: '/images/city-pop-hero.webp',
   },
 ];

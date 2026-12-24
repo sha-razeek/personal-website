@@ -1,249 +1,146 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import NextLayout from '../layouts/NextLayout.astro';
 import { myGear } from '../data/gear';
 
-const categories = ['Computing', 'Display', 'Peripherals', 'Audio', 'Storage'];
+const categories = ['All', 'Computing', 'Display', 'Peripherals', 'Audio', 'Storage'];
 ---
 
-<Layout title="My Gear" description="The hardware and tools behind my daily workflow and desk setup">
-  <div class="modernist-grid">
-    <section class="grid-section hero-modernist-page">
-      <div class="hero-content">
-        <span class="hero-eyebrow">The Toolkit</span>
-        <h1 class="hero-title">
-          <span class="gradient-text">My Gear</span>
-        </h1>
-        <p class="hero-description">
-          The hardware and tools behind my daily workflow and digital craftsmanship.
-        </p>
-      </div>
-    </section>
+<NextLayout
+  title="My Gear"
+  description="The hardware and tools behind Sha Razeek's daily workflow and desk setup."
+  activeNav="gear"
+>
+  <section class="mc-page-hero">
+    <div class="mc-container">
+      <span class="mc-eyebrow">The Toolkit</span>
+      <h1 class="mc-page-title">My Gear</h1>
+      <p class="mc-page-lead">
+        The hardware and tools behind my daily workflow and digital craftsmanship.
+      </p>
 
-    <section class="grid-section gear-hero">
-      <div class="hero-image-frame">
-        <img src="/images/desk-setup.jpg" alt="Sha Razeek's Desk Setup" class="hero-image" />
-        <div class="image-label">Desk Setup 2025</div>
+      <div class="mc-tabs mc-gear-tabs" role="group" aria-label="Filter gear">
+        {categories.map((cat) => (
+          <button
+            type="button"
+            class="mc-tab"
+            data-gear-filter={cat}
+            aria-pressed={cat === 'All' ? 'true' : 'false'}
+          >
+            {cat}
+          </button>
+        ))}
       </div>
-    </section>
-
-    <div class="gear-content-wrapper">
-      {categories.map(cat => {
-        const items = myGear.filter(item => item.category === cat);
-        if (items.length === 0) return null;
-        
-        return (
-          <section class="gear-section">
-            <div class="jet-line">
-              <span>{cat}</span>
-            </div>
-            
-            <div class="gear-modern-grid stagger">
-              {items.map(item => (
-                <div class="gear-item">
-                  <div class="gear-info">
-                    <span class="gear-brand">{item.brand}</span>
-                    <h3>{item.name}</h3>
-                    {item.specs && <p class="gear-specs">{item.specs}</p>}
-                    {item.description && <p class="gear-desc">{item.description}</p>}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        );
-      })}
     </div>
-  </div>
-</Layout>
+  </section>
+
+  <section class="mc-band">
+    <div class="mc-container">
+      <figure class="mc-desk-frame mc-reveal">
+        <img src="/images/desk-setup.webp" alt="Sha Razeek's Desk Setup" fetchpriority="high" decoding="async" />
+        <figcaption>Desk Setup 2025</figcaption>
+      </figure>
+
+      <div class="mc-gear-grid">
+        {myGear.map((item) => (
+          <article class="mc-gear-card mc-reveal" data-gear-card data-cat={item.category}>
+            <span class="mc-meta mc-meta--coral">{item.brand} · {item.category}</span>
+            <h2>{item.name}</h2>
+            {item.specs && <p class="mc-gear-specs">{item.specs}</p>}
+            {item.description && <p class="mc-gear-desc">{item.description}</p>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</NextLayout>
 
 <style>
-  .modernist-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    padding-bottom: 4rem;
-  }
+  .mc-gear-tabs { margin-top: 2rem; }
 
-  .grid-section {
-    width: 100%;
-  }
-
-  .hero-modernist-page {
-    padding: 2rem 0 3rem;
-  }
-
-  .hero-eyebrow {
-    display: block;
-    font-family: var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    font-size: 0.8rem;
-    color: var(--accent-primary);
-    margin-bottom: 1rem;
-  }
-
-  .hero-title {
-    font-family: var(--font-serif);
-    font-size: clamp(3.5rem, 10vw, 8rem);
-    line-height: 0.85;
-    font-weight: 900;
-    color: var(--color-brown);
-    text-transform: uppercase;
-    margin-bottom: 1.5rem;
-  }
-
-  .gradient-text {
-    background: linear-gradient(
-      135deg, 
-      var(--color-brown) 0%, 
-      var(--accent-primary) 25%, 
-      var(--accent-secondary) 50%, 
-      var(--accent-primary) 75%, 
-      var(--color-brown) 100%
-    );
-    background-size: 400% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: shimmeryText 12s linear infinite;
-    display: inline-block;
-  }
-
-  @keyframes shimmeryText {
-    0% { background-position: 0% 50%; }
-    100% { background-position: 400% 50%; }
-  }
-
-  .hero-description {
-    font-size: 1.1rem;
-    line-height: 1.5;
-    color: var(--text-secondary);
-    max-width: 600px;
-  }
-
-  .gear-hero {
-    margin-bottom: 2rem;
-  }
-
-  .hero-image-frame {
+  .mc-desk-frame {
     position: relative;
-    width: 100%;
-    aspect-ratio: 16/9;
-    border-radius: var(--radius-sm);
+    margin: 0 0 2.25rem;
+    border-radius: var(--mc-radius-lg);
     overflow: hidden;
-    box-shadow: var(--shadow-lg);
-    background: var(--bg-secondary);
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--mc-line);
+    box-shadow: var(--mc-shadow-lift);
+    background: var(--mc-wash);
   }
 
-  .hero-image {
+  .mc-desk-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: sepia(0.05) contrast(1.02);
-    transition: transform var(--transition-medium);
   }
 
-  .image-label {
+  .mc-desk-frame figcaption {
     position: absolute;
-    bottom: 1.5rem;
-    right: 1.5rem;
-    background: white;
-    padding: 0.5rem 1rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.92);
+    font-family: var(--mc-font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    border-radius: var(--radius-sm);
-    color: var(--color-brown);
-    box-shadow: var(--shadow-sm);
   }
 
-  .gear-content-wrapper {
-    max-width: 1000px;
+  .mc-gear-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 1.35rem;
+  }
+
+  .mc-gear-card {
+    background: var(--mc-surface);
+    border: 1px solid var(--mc-line);
+    border-radius: var(--mc-radius-md);
+    padding: 1.65rem;
+    box-shadow: var(--mc-shadow-soft);
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 0.55rem;
+    transition: transform var(--mc-t-med), box-shadow var(--mc-t-med);
   }
 
-  .gear-modern-grid {
-    container-type: inline-size;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-  }
-
-  .gear-item {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 180px;
-    background: white;
-    padding: 2rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-color);
-    transition: all var(--transition-medium);
-    border-top: 3px solid var(--border-color);
-  }
-
-  @container (max-width: 580px) {
-    .gear-modern-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @container (max-width: 320px) {
-    .gear-item {
-      padding: 1.25rem;
-    }
-    .gear-item h3 {
-      font-size: 1.2rem;
-    }
-  }
-
-  .gear-item:hover {
+  .mc-gear-card:hover {
     transform: translateY(-4px);
-    box-shadow: var(--shadow-md);
-    border-top-color: var(--accent-primary);
+    box-shadow: var(--mc-shadow-lift);
   }
 
-  .gear-brand {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--accent-primary);
-    display: block;
-    margin-bottom: 0.5rem;
-  }
-
-  .gear-item h3 {
-    font-family: var(--font-serif);
+  .mc-gear-card h2 {
     font-size: 1.4rem;
-    color: var(--text-primary);
-    margin-bottom: 0.75rem;
-    text-transform: uppercase;
+    font-weight: 800;
   }
 
-  .gear-specs {
-    font-size: 0.9rem;
+  .mc-gear-specs {
     font-weight: 600;
-    color: var(--text-secondary);
-    margin-bottom: 0.75rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px dashed var(--border-color);
+    font-size: 0.9rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px dashed var(--mc-line-strong);
   }
 
-  .gear-desc {
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: var(--text-secondary);
-    margin-bottom: 0;
-  }
-
-  @media (max-width: 768px) {
-    .gear-modern-grid {
-      grid-template-columns: 1fr;
-    }
-    .hero-image-frame {
-      aspect-ratio: 4/3;
-    }
+  .mc-gear-desc {
+    color: var(--mc-ink-muted);
+    font-size: 0.92rem;
+    line-height: 1.58;
   }
 </style>
+
+<script>
+  const btns = document.querySelectorAll('[data-gear-filter]');
+  const cards = document.querySelectorAll('[data-gear-card]');
+  const apply = (cat) => {
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.gearFilter === cat)));
+    cards.forEach((c) => { c.hidden = !(cat === 'All' || c.dataset.cat === cat); });
+  };
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const cat = b.dataset.gearFilter || 'All';
+    const red = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!red && typeof document.startViewTransition === 'function') document.startViewTransition(() => apply(cat));
+    else apply(cat);
+  }));
+</script>

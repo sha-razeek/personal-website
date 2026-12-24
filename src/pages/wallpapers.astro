@@ -1,235 +1,198 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import NextLayout from '../layouts/NextLayout.astro';
 
 const wallpapers = [
   {
     id: 'desert-dream',
     title: 'Desert Dream',
     description: 'A surreal, pastel-hued desert landscape with soft organic shapes and cacti.',
+    thumb: '/images/wallpaper-desert-thumb.webp',
     image: '/images/wallpaper-desert.png',
-    tags: ['Surreal', 'Pastel', 'Nature']
+    tags: ['Surreal', 'Pastel', 'Nature'],
   },
   {
     id: 'desert-stream',
     title: 'Desert Stream',
     description: 'A serene pastel landscape featuring a winding turquoise stream through soft desert hills.',
+    thumb: '/images/wallpaper-desert-stream-thumb.webp',
     image: '/images/wallpaper-desert-stream.png',
-    tags: ['Surreal', 'Pastel', 'Water']
+    tags: ['Surreal', 'Pastel', 'Water'],
   },
   {
     id: 'mosque-above-the-clouds',
     title: 'Mosque Above the Clouds',
     description: 'A beautiful, ethereal scene of a mosque floating amidst soft, fluffy clouds under a warm sun.',
+    thumb: '/images/mosque-above-the-clouds-thumb.webp',
     image: '/images/mosque-above-the-clouds.png',
-    tags: ['Ethereal', 'Cloud', 'Peaceful']
+    tags: ['Ethereal', 'Cloud', 'Peaceful'],
   },
   {
     id: 'beach-house',
     title: 'Beach House',
     description: 'A cozy little house on a serene pastel beach with soft rolling hills and calm waters.',
+    thumb: '/images/wallpaper-beach-house-thumb.webp',
     image: '/images/wallpaper-beach-house.png',
-    tags: ['Pastel', 'Beach', 'Serene']
-  }
+    tags: ['Pastel', 'Beach', 'Serene'],
+  },
 ];
 ---
 
-<Layout title="Wallpapers" description="Curated high-resolution wallpapers for your desktop and mobile devices.">
-  <div class="modernist-grid">
-    <section class="grid-section hero-modernist-page">
-      <div class="hero-content">
-        <span class="hero-eyebrow">The Visual Space</span>
-        <h1 class="hero-title">
-          <span class="gradient-text">Wallpapers</span>
-        </h1>
-        <p class="hero-description">
-          A collection of curated visuals for your digital spaces.
-        </p>
-      </div>
-    </section>
+<NextLayout
+  title="Wallpapers"
+  description="Curated high-resolution pastel wallpapers for desktop and mobile devices."
+  activeNav="wallpapers"
+>
+  <section class="mc-page-hero">
+    <div class="mc-container">
+      <span class="mc-eyebrow">The Visual Space</span>
+      <h1 class="mc-page-title">Wallpapers</h1>
+      <p class="mc-page-lead">
+        High-resolution serene scenes crafted for desktop and mobile displays.
+      </p>
+    </div>
+  </section>
 
-    <section class="grid-section">
-      <div class="wallpaper-grid stagger">
+  <section class="mc-band">
+    <div class="mc-container">
+      <div class="mc-wall-grid">
         {wallpapers.map((wp) => (
-          <div class="wallpaper-card">
-            <div class="wallpaper-visual">
-              <img src={wp.image} alt={wp.title} class="wallpaper-img" />
-              <div class="wallpaper-overlay">
-                <a href={wp.image} download={`${wp.id}.png`} class="btn btn--small btn--primary">Download</a>
+          <article class="mc-wall-card mc-reveal">
+            <div class="mc-wall-media">
+              <img src={wp.thumb} alt={wp.title} loading="lazy" decoding="async" />
+              <div class="mc-wall-overlay">
+                <button
+                  type="button"
+                  class="mc-btn mc-btn--solid mc-btn--sm"
+                  data-wp-preview={wp.thumb}
+                  data-wp-download={wp.image}
+                  data-wp-title={wp.title}
+                  data-wp-desc={wp.description}
+                >
+                  Preview
+                </button>
+                <a href={wp.image} download={`${wp.id}.png`} class="mc-btn mc-btn--coral mc-btn--sm">Download</a>
               </div>
             </div>
-            <div class="wallpaper-info">
-              <div class="wallpaper-header">
-                <h3>{wp.title}</h3>
-                <div class="wallpaper-tags">
-                  {wp.tags.map(tag => <span class="tag-tiny">{tag}</span>)}
-                </div>
+            <div class="mc-wall-body">
+              <div class="mc-wall-head">
+                <h2>{wp.title}</h2>
+                <span class="mc-meta">{wp.tags.join(' · ')}</span>
               </div>
               <p>{wp.description}</p>
             </div>
-          </div>
+          </article>
         ))}
       </div>
-    </section>
-  </div>
-</Layout>
+    </div>
+  </section>
+
+  <dialog id="mc-wp-dialog" class="mc-dialog mc-dialog--forest mc-dialog--wide" aria-labelledby="mc-wp-title">
+    <div class="mc-dialog-head">
+      <div>
+        <h2 id="mc-wp-title">Wallpaper</h2>
+        <p class="mc-wp-desc" id="mc-wp-desc"></p>
+      </div>
+      <div style="display:flex; gap:0.6rem; align-items:center;">
+        <a id="mc-wp-dl" href="#" download class="mc-btn mc-btn--coral mc-btn--sm">Download</a>
+        <button type="button" class="mc-dialog-close" data-close-wp aria-label="Close preview">×</button>
+      </div>
+    </div>
+    <div class="mc-dialog-body">
+      <img id="mc-wp-img" src="" alt="" class="mc-wp-img" />
+    </div>
+  </dialog>
+</NextLayout>
 
 <style>
-  .modernist-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    padding-bottom: 4rem;
-  }
-
-  .grid-section {
-    width: 100%;
-  }
-
-  .hero-modernist-page {
-    padding: 2rem 0 3rem;
-  }
-
-  .hero-eyebrow {
-    display: block;
-    font-family: var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    font-size: 0.8rem;
-    color: var(--accent-primary);
-    margin-bottom: 1rem;
-  }
-
-  .hero-title {
-    font-family: var(--font-serif);
-    font-size: clamp(3.5rem, 10vw, 8rem);
-    line-height: 0.85;
-    font-weight: 900;
-    color: var(--color-brown);
-    text-transform: uppercase;
-    margin-bottom: 1.5rem;
-  }
-
-  .gradient-text {
-    background: linear-gradient(
-      135deg, 
-      var(--color-brown) 0%, 
-      var(--accent-primary) 25%, 
-      var(--accent-secondary) 50%, 
-      var(--accent-primary) 75%, 
-      var(--color-brown) 100%
-    );
-    background-size: 400% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: shimmeryText 12s linear infinite;
-    display: inline-block;
-  }
-
-  @keyframes shimmeryText {
-    0% { background-position: 0% 50%; }
-    100% { background-position: 400% 50%; }
-  }
-
-  .hero-description {
-    font-size: 1.1rem;
-    line-height: 1.5;
-    color: var(--text-secondary);
-    max-width: 600px;
-  }
-
-  /* Wallpaper Grid */
-  .wallpaper-grid {
+  .mc-wall-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
-    gap: 2.5rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
   }
 
-  .wallpaper-card {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-
-  .wallpaper-visual {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16/9;
-    border-radius: var(--radius-sm);
+  .mc-wall-card {
+    background: var(--mc-surface);
+    border: 1px solid var(--mc-line);
+    border-radius: var(--mc-radius-lg);
     overflow: hidden;
-    box-shadow: var(--shadow-md);
-    background: var(--bg-secondary);
+    box-shadow: var(--mc-shadow-soft);
+    transition: transform var(--mc-t-med), box-shadow var(--mc-t-med);
   }
 
-  .wallpaper-img {
+  .mc-wall-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--mc-shadow-lift);
+  }
+
+  .mc-wall-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--mc-wash);
+  }
+
+  .mc-wall-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform var(--transition-slow);
+    transition: scale 560ms var(--mc-ease);
   }
 
-  .wallpaper-card:hover .wallpaper-img {
-    transform: scale(1.05);
-  }
+  .mc-wall-card:hover .mc-wall-media img { scale: 1.04; }
 
-  .wallpaper-overlay {
+  .mc-wall-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(74, 48, 32, 0.3);
-    backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 0.65rem;
+    background: rgba(28, 46, 38, 0.36);
+    backdrop-filter: blur(4px);
     opacity: 0;
-    transition: opacity var(--transition-medium);
+    transition: opacity var(--mc-t-med);
   }
 
-  .wallpaper-card:hover .wallpaper-overlay {
+  .mc-wall-card:hover .mc-wall-overlay,
+  .mc-wall-card:focus-within .mc-wall-overlay {
     opacity: 1;
   }
 
-  .wallpaper-info h3 {
-    font-family: var(--font-serif);
-    font-size: 1.5rem;
-    text-transform: uppercase;
-    color: var(--color-brown);
-    margin: 0;
-  }
+  .mc-wall-body { padding: 1.35rem 1.5rem 1.5rem; }
 
-  .wallpaper-header {
+  .mc-wall-head {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0.5rem;
-  }
-
-  .wallpaper-info p {
-    font-size: 0.95rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
-  }
-
-  .wallpaper-tags {
-    display: flex;
+    align-items: baseline;
     gap: 0.5rem;
+    margin-bottom: 0.45rem;
   }
 
-  .tag-tiny {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    color: var(--color-warm-gray);
-    border: 1px solid var(--border-color);
-    padding: 0.1rem 0.4rem;
-    border-radius: 3px;
-  }
+  .mc-wall-head h2 { font-size: 1.35rem; font-weight: 800; }
+  .mc-wall-body p { color: var(--mc-ink-muted); font-size: 0.92rem; }
+  .mc-wp-desc { font-size: 0.88rem; color: var(--mc-ink-on-dark-muted); margin-top: 0.2rem; }
+  .mc-wp-img { width: 100%; border-radius: var(--mc-radius-md); }
 
-  @media (max-width: 768px) {
-    .wallpaper-grid {
-      grid-template-columns: 1fr;
-    }
-    .hero-modernist-page {
-      padding: 1rem 0 1.5rem;
-    }
-  }
+  @media (max-width: 820px) { .mc-wall-grid { grid-template-columns: 1fr; } }
 </style>
+
+<script>
+  const d = document.getElementById('mc-wp-dialog');
+  const title = document.getElementById('mc-wp-title');
+  const desc = document.getElementById('mc-wp-desc');
+  const img = document.getElementById('mc-wp-img');
+  const dl = document.getElementById('mc-wp-dl');
+
+  document.querySelectorAll('[data-wp-preview]').forEach((b) => b.addEventListener('click', () => {
+    if (!d || !img) return;
+    if (title) title.textContent = b.dataset.wpTitle || '';
+    if (desc) desc.textContent = b.dataset.wpDesc || '';
+    img.src = b.dataset.wpPreview || '';
+    img.alt = b.dataset.wpTitle || '';
+    if (dl) dl.href = b.dataset.wpDownload || b.dataset.wpPreview || '#';
+    d.showModal();
+  }));
+  d?.querySelector('[data-close-wp]')?.addEventListener('click', () => d.close());
+  d?.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+</script>

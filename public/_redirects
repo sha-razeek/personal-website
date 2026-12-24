@@ -1,1 +1,9 @@
 /timetracker /time-tracker 301
+/blog /articles 301
+/next / 301
+/next/about /about 301
+/next/projects /projects 301
+/next/articles /articles 301
+/next/favorites /favorites 301
+/next/gear /gear 301
+/next/wallpapers /wallpapers 301
