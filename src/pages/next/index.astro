@@ -1,13 +1,5 @@
 ---
 import NextLayout from '../../layouts/NextLayout.astro';
-import { musicArticles } from '../../data/music';
-import { portfolioItems } from '../../data/portfolio';
-import { favorites } from '../../data/favorites';
-import { myGear } from '../../data/gear';
-import { quizzes } from '../../data/quizzes';
-import { resumeData } from '../../data/resume';
-
-const totalQuestions = quizzes.reduce((sum, q) => sum + q.questions.length, 0);
 
 interface GalleryColumn {
   index: string;
@@ -21,6 +13,7 @@ interface GalleryColumn {
   imageAlt: string;
   tone: 'mint' | 'cream' | 'wash';
   imgFit?: 'cover' | 'contain';
+  imgPosition?: string;
 }
 
 const columns: GalleryColumn[] = [
@@ -29,36 +22,39 @@ const columns: GalleryColumn[] = [
     navLabel: 'About',
     category: 'Profile & Career',
     title: 'About',
-    description: `${resumeData.length} career chapters · University of Colombo · Architect at Acuity Analytics.`,
+    description: 'Career chapters · University of Colombo · Architect at Acuity Analytics.',
     href: '/next/about',
     cta: 'Read profile',
     image: '/images/clay-about.jpg',
-    imageAlt: 'Matte clay mid-century table clock, glasses, and cup',
+    imageAlt: 'Matte clay mid-century ball clock, potted plant, and coffee cup',
     tone: 'mint',
+    imgPosition: '50% 60%',
   },
   {
     index: '02',
     navLabel: 'Projects',
     category: 'The Workshop',
     title: 'Projects',
-    description: `${portfolioItems.length + 1} builds · Native macOS, live web apps, publishing & 3D WebGL.`,
+    description: 'Native macOS apps, live web receivers, publishing & 3D WebGL.',
     href: '/next/projects',
     cta: 'Explore builds',
     image: '/images/clay-projects.jpg',
     imageAlt: 'Matte clay mid-century building blocks, compass, and dial',
     tone: 'cream',
+    imgPosition: '50% 60%',
   },
   {
     index: '03',
     navLabel: 'Articles',
     category: 'Essays',
     title: 'Articles',
-    description: `${musicArticles.length} essays · Indonesian dangdut, Japanese city pop, Ruby & AI.`,
+    description: 'Essays on Indonesian dangdut, Japanese city pop, Ruby & AI.',
     href: '/next/articles',
     cta: 'Read essays',
     image: '/images/clay-articles.jpg',
     imageAlt: 'Matte clay mid-century portable typewriter with blank paper',
     tone: 'wash',
+    imgPosition: '50% 60%',
   },
   {
     index: '04',
@@ -68,9 +64,10 @@ const columns: GalleryColumn[] = [
     description: 'Soundscapes & genre deep-dives paired with global listening.',
     href: '/music',
     cta: 'Open music',
-    image: '/images/music.png',
+    image: '/images/clay-music.jpg',
     imageAlt: 'Matte clay mid-century jukebox in mint and buttercream',
     tone: 'mint',
+    imgPosition: '50% 60%',
   },
   {
     index: '05',
@@ -104,53 +101,56 @@ const columns: GalleryColumn[] = [
     description: 'Native SwiftUI music player with physical 3D vinyl sleeve browsing.',
     href: '/projects/spindle',
     cta: 'View app',
-    image: '/images/spindle.png',
-    imageAlt: 'Spindle turntable app icon',
+    image: '/images/clay-spindle.jpg',
+    imageAlt: 'Matte clay mid-century turntable record player in mint and buttercream',
     tone: 'mint',
-    imgFit: 'contain',
+    imgPosition: '50% 65%',
   },
   {
     index: '08',
     navLabel: 'Favorites',
     category: 'Curated Picks',
     title: 'Favorites',
-    description: `${favorites.length} curated books, films, TV dramas & music albums.`,
+    description: 'Curated books, films, TV dramas & music albums.',
     href: '/next/favorites',
     cta: 'Browse list',
-    image: '/images/favorites.png',
+    image: '/images/clay-favorites.jpg',
     imageAlt: 'Matte clay vinyl records, cassette tape, and sleeves',
     tone: 'cream',
+    imgPosition: '50% 60%',
   },
   {
     index: '09',
     navLabel: 'Gear',
     category: 'The Toolkit',
     title: 'My Gear',
-    description: `${myGear.length} daily desk essentials · Mac Mini M4 & Huawei MateView 4K.`,
+    description: 'Daily desk essentials · Mac Mini M4 & Huawei MateView 4K.',
     href: '/next/gear',
     cta: 'See setup',
-    image: '/images/gear.png',
+    image: '/images/clay-gear.jpg',
     imageAlt: 'Matte clay headphones, compact keyboard, and mouse',
     tone: 'wash',
+    imgPosition: '50% 60%',
   },
   {
     index: '10',
     navLabel: 'Trivia',
     category: 'Quiz Club',
     title: 'Trivia',
-    description: `${quizzes.length} weekly quizzes · ${totalQuestions} general-knowledge questions.`,
+    description: 'Weekly general-knowledge quizzes & interactive trivia.',
     href: '/trivia',
     cta: 'Launch quiz',
-    image: '/images/trivia.png',
+    image: '/images/clay-trivia.jpg',
     imageAlt: 'Matte clay sculptural question mark',
     tone: 'mint',
+    imgPosition: '50% 60%',
   },
   {
     index: '11',
     navLabel: 'Wallpapers',
     category: 'Visual Space',
     title: 'Wallpapers',
-    description: '4 serene pastel clay scenes crafted for desktop & mobile.',
+    description: 'Serene pastel clay scenes crafted for desktop & mobile.',
     href: '/next/wallpapers',
     cta: 'Download',
     image: '/images/wallpaper-desert-stream.png',
@@ -198,6 +198,24 @@ const railItems = [
               <span class="mc-cue-line"></span>
               <span>Scroll down to glide</span>
             </p>
+            <p class="mc-swipe-cue" id="mc-swipe-cue" aria-hidden="true">
+              <svg
+                class="mc-swipe-hand"
+                viewBox="0 0 32 32"
+                width="24"
+                height="24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path class="mc-swipe-arrow" d="M13 6H5m0 0 3-3M5 6l3 3" />
+                <path d="M16 14V8.5a2 2 0 1 1 4 0V15m0-1.5a2 2 0 1 1 4 0V16m0-1a2 2 0 1 1 4 0v6.5a6.5 6.5 0 0 1-6.5 6.5h-2.2a5.5 5.5 0 0 1-4.4-2.2l-3.2-4.3a1.9 1.9 0 0 1 .4-2.7 2 2 0 0 1 2.7.3l1.7 1.9V14Z" />
+              </svg>
+              <span>Swipe sideways to explore</span>
+            </p>
           </div>
         </article>
 
@@ -217,6 +235,7 @@ const railItems = [
               <img
                 src={col.image}
                 alt={col.imageAlt}
+                style={col.imgPosition ? `object-position: ${col.imgPosition};` : undefined}
                 loading={i < 4 ? 'eager' : 'lazy'}
                 decoding="async"
               />
@@ -461,6 +480,47 @@ const railItems = [
     width: 28px;
     height: 1.5px;
     background: var(--mc-ink-muted);
+  }
+
+  .mc-swipe-cue {
+    display: none;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.45rem;
+    font-family: var(--mc-font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--mc-ink-muted);
+    transition: opacity var(--mc-t-med);
+  }
+
+  .mc-swipe-cue.is-dismissed {
+    opacity: 0;
+  }
+
+  .mc-swipe-hand {
+    flex-shrink: 0;
+    color: var(--mc-coral);
+  }
+
+  @keyframes mc-swipe-glide {
+    0%, 15% {
+      transform: translate3d(8px, 0, 0) scale(1);
+      opacity: 0.75;
+    }
+    30% {
+      transform: translate3d(8px, 1px, 0) scale(0.94);
+      opacity: 1;
+    }
+    70% {
+      transform: translate3d(-8px, 1px, 0) scale(0.94);
+      opacity: 1;
+    }
+    88%, 100% {
+      transform: translate3d(-8px, 0, 0) scale(1);
+      opacity: 0.45;
+    }
   }
 
   /* Section Cards */
@@ -840,12 +900,23 @@ const railItems = [
       display: none;
     }
 
+    .mc-swipe-cue {
+      display: inline-flex;
+    }
+
     .mc-rail-ticks {
       gap: 0.75rem;
     }
 
     .mc-tick-label {
       display: none;
+    }
+  }
+
+  @media (max-width: 820px) and (prefers-reduced-motion: no-preference) {
+    .mc-swipe-hand {
+      animation: mc-swipe-glide 2.2s var(--mc-ease) infinite;
+      will-change: transform, opacity;
     }
   }
 
@@ -867,6 +938,7 @@ const railItems = [
   const prevBtn = document.getElementById('mc-prev');
   const nextBtn = document.getElementById('mc-next');
   const backStartBtn = document.getElementById('mc-back-start');
+  const swipeCue = document.getElementById('mc-swipe-cue');
 
   const isDesktopQuery = window.matchMedia('(min-width: 821px)');
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -904,6 +976,9 @@ const railItems = [
       if (railFill) {
         const max = Math.max(1, track.scrollWidth - track.clientWidth);
         railFill.style.transform = `scaleX(${Math.min(1, Math.max(0, track.scrollLeft / max))})`;
+      }
+      if (swipeCue && track.scrollLeft > 24) {
+        swipeCue.classList.add('is-dismissed');
       }
       return;
     }
