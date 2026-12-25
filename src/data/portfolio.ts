@@ -71,7 +71,7 @@ export const portfolioItems: PortfolioItem[] = [
     tags: ['macOS App', 'SwiftUI', 'Music'],
     color: 'var(--color-dark)',
     icon: '◈',
-    image: '/images/spindle.webp',
+    image: '/images/clay-spindle.webp',
     details: {
       role: 'Solo Developer & Designer',
       year: '2026',

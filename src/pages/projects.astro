@@ -33,31 +33,6 @@ const works = [
       details: item.details,
     };
   }),
-  {
-    id: 'elevation-visualizer',
-    title: '3D Elevation Visualizer',
-    tagline: 'An interactive WebGL Earth terrain model',
-    description: 'High-fidelity 3D terrain visualizer utilizing global elevation heightmaps. Exaggerate mountain ranges and explore famous peaks and trenches.',
-    category: 'experiment',
-    status: 'Lab',
-    year: '2026',
-    tags: ['Three.js', 'WebGL', 'Cartography'],
-    image: '/images/clay-projects.webp',
-    launchUrl: '/experiments/elevation',
-    launchLabel: 'Launch Experiment',
-    details: {
-      role: 'Solo Developer & Designer',
-      year: '2026',
-      tools: ['Three.js', 'WebGL', 'JavaScript', 'Elevation Heightmaps'],
-      overview: 'An experimental sandbox for testing performance-heavy 3D graphics, elevation gradients, and smooth orbital camera controls.',
-      features: [
-        'Interactive 3D Earth globe with real heightmap displacement',
-        'Adjustable elevation exaggeration slider',
-        'Dynamic topographic color ramping',
-        'Smooth pan, zoom, and rotate camera controls',
-      ],
-    },
-  },
 ];
 
 const spindleShots = [
@@ -72,7 +47,7 @@ const worksJson = JSON.stringify(works);
 
 <NextLayout
   title="Projects"
-  description="Web apps, native macOS software, editorial publishing, and WebGL experiments by Sha Razeek."
+  description="Web apps, native macOS software, and editorial publishing by Sha Razeek."
   activeNav="projects"
   railTitle="Projects"
   railImage="/images/clay-projects.webp"
@@ -83,7 +58,7 @@ const worksJson = JSON.stringify(works);
     <div class="mc-container">
       <h1 class="mc-rail-sr-title">Projects</h1>
       <p class="mc-page-lead">
-        Live web apps, native macOS builds, editorial publications, and 3D lab studies.
+        Live web apps, native macOS builds, and editorial publications.
       </p>
 
       <div class="mc-tabs mc-proj-tabs" role="group" aria-label="Filter projects">
@@ -91,7 +66,6 @@ const worksJson = JSON.stringify(works);
         <button type="button" class="mc-tab" data-proj-filter="web" aria-pressed="false">Web Apps</button>
         <button type="button" class="mc-tab" data-proj-filter="macos" aria-pressed="false">macOS</button>
         <button type="button" class="mc-tab" data-proj-filter="editorial" aria-pressed="false">Editorial</button>
-        <button type="button" class="mc-tab" data-proj-filter="experiment" aria-pressed="false">Experiments</button>
       </div>
     </div>
   </section>
@@ -101,8 +75,14 @@ const worksJson = JSON.stringify(works);
       <div class="mc-proj-grid">
         {works.map((work) => (
           <article class="mc-proj-card mc-reveal" data-proj-card data-cat={work.category}>
-            <div class={`mc-proj-media ${work.id === 'spindle' ? 'is-contain' : ''}`}>
-              <img src={work.image} alt={work.title} loading="lazy" decoding="async" />
+            <div class="mc-proj-media">
+              <img
+                src={work.image}
+                alt={work.title}
+                style={work.id === 'spindle' ? 'object-position: 50% 65%;' : undefined}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div class="mc-proj-body">
               <div class="mc-proj-meta">
