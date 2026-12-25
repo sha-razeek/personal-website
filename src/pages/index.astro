@@ -558,6 +558,8 @@ const railItems = [
     overflow: hidden;
     background: #84C19F;
     display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     place-items: center;
   }
 
@@ -867,8 +869,11 @@ const railItems = [
 
     .mc-col {
       scroll-snap-align: start;
-      min-height: min(67dvh, 504px);
-      height: auto;
+      height: clamp(460px, 68dvh, 560px);
+    }
+
+    .mc-col-media {
+      min-height: 140px;
     }
 
     .mc-col--intro {
