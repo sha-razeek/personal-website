@@ -35,15 +35,17 @@ import Layout from '../../layouts/Layout.astro';
         </p>
 
         <div class="spindle-actions">
-          <a href="https://github.com/sha-razeek/spindle" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
-            <span>View on GitHub</span>
+          <a href="https://github.com/sha-razeek/spindle/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+            <span>Download Latest Release</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-              <polyline points="15 3 21 3 21 9"></polyline>
-              <line x1="10" y1="14" x2="21" y2="3"></line>
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
             </svg>
           </a>
-          <a href="/projects" class="btn btn--outline">← All Projects</a>
+          <a href="https://github.com/sha-razeek/spindle" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+            <span>View on GitHub ↗</span>
+          </a>
         </div>
       </div>
 
@@ -88,71 +90,114 @@ import Layout from '../../layouts/Layout.astro';
       </div>
     </section>
 
-    <!-- Feature 1: 3D Vinyl Drawer -->
+    <!-- Feature 1: Vinyl Drawer -->
     <section class="content-block feature-spotlight">
       <div class="spotlight-text">
-        <h2>The 3D Vinyl Drawer</h2>
+        <h2>The Vinyl Drawer</h2>
         <p>
-          Browsing digital music often feels like scrolling through an endless spreadsheet. Spindle recaptures the tactility of crate digging with an interactive vertical stack of album jackets tilted in true 3D perspective space.
+          Browsing digital music often feels like scrolling through an endless spreadsheet. Spindle recaptures the tactility of crate digging with a stacked vertical Vinyl Drawer paired alongside a full-size playing record jacket and tonearm.
         </p>
         <ul class="feature-bullets">
-          <li><strong>Die-Cut Sleeve Notch:</strong> Authentic thumb cut-out on the right jacket edge, teasing the inner sleeve and vinyl grooves.</li>
-          <li><strong>Spinning White Vinyl LP:</strong> When music begins playing, a pearlescent white vinyl record with micro-etched concentric grooves and custom album center label slides out and spins.</li>
-          <li><strong>Dynamic Ambient Backdrop:</strong> The view background smoothly blends into a spotlight aura sampled from the active album's color palette.</li>
-          <li><strong>Tactile Spine Navigation:</strong> Clicking any album jacket centers it in the viewport with responsive spring physics.</li>
+          <li><strong>Die-Cut Sleeve Notch:</strong> Authentic thumb cut-out on the right jacket edge, revealing the center label and vinyl grooves.</li>
+          <li><strong>Spinning White Vinyl LP &amp; Tonearm:</strong> When music begins playing, a pearlescent white LP slides out beneath an animated tonearm with custom center artwork.</li>
+          <li><strong>Stacked Drawer Spine List:</strong> Browse thousands of albums in the vertical right-hand drawer with an A–Z index and instant track counts.</li>
+          <li><strong>Floating Mini Controls:</strong> A translucent pill transport bar stays unobtrusive at the bottom of the window.</li>
         </ul>
       </div>
 
       <div class="spotlight-media">
         <div class="media-window">
-          <img src="/images/spindle/vinyl-drawer.webp" alt="Spindle 3D Vinyl Drawer Interface" loading="lazy" />
+          <img src="/images/spindle/vinyl-drawer.webp" alt="Spindle Vinyl Drawer with spinning white LP and tonearm" loading="lazy" />
         </div>
-        <span class="media-caption">The 3D Vinyl Drawer view with spinning pearlescent white vinyl LP</span>
+        <span class="media-caption">Vinyl Drawer view with die-cut jacket, spinning white LP, and animated tonearm</span>
       </div>
     </section>
 
-    <!-- Feature 2: Expanded Now Playing & Spectrogram -->
+    <!-- Feature 2: Shelf View -->
     <section class="content-block feature-spotlight feature-spotlight--reverse">
       <div class="spotlight-text">
-        <h2>Expanded Now Playing & Spectrogram Seeker</h2>
+        <h2>The Record Shelf</h2>
         <p>
-          A distraction-free, full-window listening experience that puts the artwork and audio characteristics at center stage.
+          Flip through your entire library like pulling records off a shelf. Each album stands spine-out along the bottom rail while the selected record plays front and center above.
         </p>
         <ul class="feature-bullets">
-          <li><strong>Waveform Spectrogram Seeker:</strong> High-resolution RMS audio analysis generates a smooth Catmull-Rom spline curve that visualizes the track's volume profile and acts as an interactive scrubbing seeker.</li>
-          <li><strong>Dynamic Living Motion Gradients:</strong> Subtle, fluid ambient light shifts dynamically behind the album art in harmony with the music.</li>
-          <li><strong>Minimalist Typography:</strong> Clean, left-aligned tracklists and typography-first metadata without clutter or distraction.</li>
+          <li><strong>Tactile Spine Browsing:</strong> Scan artists and album titles across horizontal spines with an instant A–Z scrubber right below.</li>
+          <li><strong>Live Turntable Playback:</strong> Pull any spine to inspect its tracklist, view album metadata, and spin the disc right in place.</li>
+          <li><strong>Minimalist Typography:</strong> Clean left-aligned Now Playing details without visual clutter.</li>
         </ul>
       </div>
 
       <div class="spotlight-media">
         <div class="media-window">
-          <img src="/images/spindle/now-playing.webp" alt="Spindle Expanded Now Playing & Spectrogram Seeker" loading="lazy" />
+          <img src="/images/spindle/shelf-view.webp" alt="Spindle Shelf View with horizontal album spines and spinning vinyl" loading="lazy" />
         </div>
-        <span class="media-caption">Expanded Now Playing view with Catmull-Rom waveform spectrogram seeker</span>
+        <span class="media-caption">Shelf View combining spine-out library browsing with turntable playback</span>
       </div>
     </section>
 
-    <!-- Feature 3: Library & macOS System Integration -->
+    <!-- Feature 3: Record Wall -->
     <section class="content-block feature-spotlight">
       <div class="spotlight-text">
-        <h2>Library Browsing & System Integration</h2>
+        <h2>Record Wall Carousel</h2>
         <p>
-          Built completely in native SwiftUI and AppKit to feel right at home on macOS Sonoma and later, behaving like a first-party Apple utility.
+          A calm, gallery-style horizontal carousel that lets album artwork breathe across the full width of your display.
         </p>
         <ul class="feature-bullets">
-          <li><strong>Multiple Library Perspectives:</strong> Switch effortlessly between Recently Added, 3D Vinyl Drawer, Cover Grid, sortable Songs list, and Artist discography.</li>
-          <li><strong>Control Center & Lock Screen:</strong> Publishes active title, artist, album, duration, elapsed playback time, and artwork to macOS <code>MPNowPlayingInfoCenter</code>.</li>
-          <li><strong>Media Keys & Hardware Shortcuts:</strong> Seamless integration with <code>MPRemoteCommandCenter</code>, physical keyboard media keys (F7, F8, F9), and Touch Bar controls.</li>
+          <li><strong>Focused Center Sleeve:</strong> The active album lifts forward with a quick-play button, release year, and artist details.</li>
+          <li><strong>Alphabetical Jump Bar:</strong> Glide smoothly across large collections using the centered A–Z index or trackpad gestures.</li>
+          <li><strong>Name &amp; Year Sorting:</strong> Switch sort orders or filter your library from the compact toolbar at any time.</li>
+        </ul>
+      </div>
+
+      <div class="spotlight-media">
+        <div class="media-window">
+          <img src="/images/spindle/record-wall.webp" alt="Spindle Record Wall horizontal album cover carousel" loading="lazy" />
+        </div>
+        <span class="media-caption">Record Wall cover carousel with focused center sleeve and A–Z index</span>
+      </div>
+    </section>
+
+    <!-- Feature 4: Library Sidebar & System Integration -->
+    <section class="content-block feature-spotlight feature-spotlight--reverse">
+      <div class="spotlight-text">
+        <h2>Library Sidebar &amp; macOS Integration</h2>
+        <p>
+          Built completely in native SwiftUI and AppKit to feel right at home on macOS, behaving like a first-party Apple utility.
+        </p>
+        <ul class="feature-bullets">
+          <li><strong>Frosted Floating Sidebar:</strong> Switch effortlessly between Recently Added, Artists, Albums, Songs, Record Wall, Shelf, Vinyl Drawer, and Playlists.</li>
+          <li><strong>Live Apple Music Library Sync:</strong> Displays your local track count and refreshes directly from macOS without duplicating files.</li>
+          <li><strong>Control Center &amp; Media Keys:</strong> Publishes active metadata and artwork to <code>MPNowPlayingInfoCenter</code> with full hardware media key support.</li>
+        </ul>
+      </div>
+
+      <div class="spotlight-media">
+        <div class="media-window">
+          <img src="/images/spindle/library-sidebar.webp" alt="Spindle translucent macOS library sidebar over artwork grid" loading="lazy" />
+        </div>
+        <span class="media-caption">Translucent library sidebar with perspectives, playlists, and live Apple Music sync</span>
+      </div>
+    </section>
+
+    <!-- Feature 5: Artwork-First Albums Grid -->
+    <section class="content-block feature-spotlight">
+      <div class="spotlight-text">
+        <h2>Artwork-First Albums Grid</h2>
+        <p>
+          Collapse the sidebar for an uninterrupted, edge-to-edge wall of your collection.
+        </p>
+        <ul class="feature-bullets">
+          <li><strong>High-Density Cover Grid:</strong> Crisp album art with clean metadata and subtle relative timestamps for recently added records.</li>
+          <li><strong>Instant Search:</strong> Filter thousands of tracks and albums live right from the top-right search field.</li>
           <li><strong>Reveal in Finder:</strong> Jump straight to the underlying high-resolution audio file on disk with a single click.</li>
         </ul>
       </div>
 
       <div class="spotlight-media">
         <div class="media-window">
-          <img src="/images/spindle/albums-grid.webp" alt="Spindle Albums Grid View" loading="lazy" />
+          <img src="/images/spindle/albums-grid.webp" alt="Spindle full-bleed Albums Grid view" loading="lazy" />
         </div>
-        <span class="media-caption">Responsive album artwork grid with instant detail inspection</span>
+        <span class="media-caption">Edge-to-edge album artwork grid with floating mini playback controls</span>
       </div>
     </section>
 
@@ -174,22 +219,81 @@ import Layout from '../../layouts/Layout.astro';
         <span class="format-pill">MP3</span>
       </div>
 
-      <div class="code-box">
-        <div class="code-box-header">
-          <span class="terminal-dot red"></span>
-          <span class="terminal-dot yellow"></span>
-          <span class="terminal-dot green"></span>
-          <span class="code-box-title">Clone & Build Spindle from Source</span>
+      <div class="install-guide" id="install">
+        <div class="section-heading">
+          <h2>Download &amp; Install</h2>
+          <p class="section-desc">
+            Grab the latest pre-built macOS release directly from GitHub — no Xcode or build tools required.
+          </p>
         </div>
-        <pre><code><span class="code-comment"># Clone the repository</span>
-git clone https://github.com/sha-razeek/spindle.git
-cd spindle
 
-<span class="code-comment"># Compile, generate turntable icon, and create standalone .app</span>
-./scripts/build_app.sh
+        <ol class="install-steps">
+          <li>
+            <span class="install-step-num">01</span>
+            <div>
+              <h3>Download the latest release</h3>
+              <p>
+                Head to the <a href="https://github.com/sha-razeek/spindle/releases/latest" target="_blank" rel="noopener noreferrer">Spindle Releases page on GitHub ↗</a> and download the latest <code>.dmg</code> file under <strong>Assets</strong>.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="install-step-num">02</span>
+            <div>
+              <h3>Move Spindle to Applications</h3>
+              <p>
+                Open the downloaded <code>.dmg</code> and drag <code>Spindle.app</code> into your <code>/Applications</code> folder.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="install-step-num">03</span>
+            <div>
+              <h3>Launch &amp; allow Library access</h3>
+              <p>
+                Open Spindle from Applications and click <strong>Allow</strong> when macOS asks for permission to read your Apple Music / Media Library.
+              </p>
+            </div>
+          </li>
+        </ol>
 
-<span class="code-comment"># Launch the application</span>
-open build/Spindle.app</code></pre>
+        <div class="gatekeeper-note">
+          <div class="gatekeeper-head">
+            <span class="gatekeeper-badge">macOS Gatekeeper Notice</span>
+            <h3>Installing a Non-Notarized App</h3>
+          </div>
+          <p>
+            Spindle is a free, open-source app distributed outside the Mac App Store without Apple Developer notarization. Because of this, macOS will block it on first launch with a warning such as <em>"Apple could not verify Spindle is free of malware"</em> or <em>"Spindle cannot be opened because the developer cannot be verified."</em> You only need to approve it once using either method below:
+          </p>
+
+          <div class="gatekeeper-methods">
+            <div class="gatekeeper-method">
+              <h4>Option 1: System Settings (Recommended)</h4>
+              <ol>
+                <li>Try opening <strong>Spindle</strong> once and click <strong>Done</strong> (or <strong>OK</strong>) on the warning dialog.</li>
+                <li>Open <strong>System Settings → Privacy &amp; Security</strong> and scroll down to the <strong>Security</strong> section.</li>
+                <li>Click <strong>Open Anyway</strong> next to the message about Spindle, enter your password or Touch ID, and click <strong>Open</strong>.</li>
+              </ol>
+            </div>
+
+            <div class="gatekeeper-method">
+              <h4>Option 2: Terminal (Clear Quarantine Flag)</h4>
+              <p>
+                If you prefer the command line (or macOS reports the app is "damaged"), clear the download quarantine attribute after moving Spindle to <code>/Applications</code>:
+              </p>
+              <div class="code-box code-box--compact">
+                <div class="code-box-header">
+                  <span class="terminal-dot red"></span>
+                  <span class="terminal-dot yellow"></span>
+                  <span class="terminal-dot green"></span>
+                  <span class="code-box-title">Terminal</span>
+                </div>
+                <pre><code>xattr -cr /Applications/Spindle.app</code></pre>
+              </div>
+              <p class="gatekeeper-hint">Then open Spindle normally from Applications or Spotlight.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -197,11 +301,14 @@ open build/Spindle.app</code></pre>
     <footer class="spindle-footer">
       <div class="jet-line"><span>✦✦✦</span></div>
       <div class="footer-cta">
-        <h3>Explore the Spindle Codebase</h3>
+        <h3>Download or Explore Spindle</h3>
         <p>Spindle is free and open-source under the MIT License.</p>
         <div class="cta-btns">
-          <a href="https://github.com/sha-razeek/spindle" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
-            Visit GitHub Repository →
+          <a href="https://github.com/sha-razeek/spindle/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+            Download Latest Release →
+          </a>
+          <a href="https://github.com/sha-razeek/spindle" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+            GitHub Repository ↗
           </a>
           <a href="/projects" class="btn btn--outline">
             ← Back to All Projects
@@ -563,6 +670,143 @@ open build/Spindle.app</code></pre>
     color: #64748b;
   }
 
+  /* ---- Download & Install Guide ---- */
+  .install-guide {
+    margin-top: 3.5rem;
+    text-align: left;
+  }
+
+  .install-guide .section-heading {
+    margin-bottom: 2rem;
+  }
+
+  .install-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .install-steps li {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .install-step-num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--accent-secondary);
+  }
+
+  .install-steps h3 {
+    font-size: 1.15rem;
+    color: var(--color-brown);
+    margin: 0 0 0.45rem;
+  }
+
+  .install-steps p {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .gatekeeper-note {
+    margin-top: 2rem;
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    background: rgba(208, 94, 60, 0.06);
+    border: 1px solid rgba(208, 94, 60, 0.25);
+  }
+
+  .gatekeeper-head {
+    margin-bottom: 0.85rem;
+  }
+
+  .gatekeeper-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-secondary);
+    margin-bottom: 0.4rem;
+  }
+
+  .gatekeeper-head h3 {
+    font-size: 1.45rem;
+    color: var(--color-brown);
+    margin: 0;
+  }
+
+  .gatekeeper-note > p {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+  }
+
+  .gatekeeper-methods {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .gatekeeper-method {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.4rem 1.5rem;
+  }
+
+  .gatekeeper-method h4 {
+    font-size: 1.05rem;
+    color: var(--color-brown);
+    margin: 0 0 0.75rem;
+  }
+
+  .gatekeeper-method ol {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+
+  .gatekeeper-method p {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin-bottom: 0.85rem;
+  }
+
+  .gatekeeper-hint {
+    margin: 0.75rem 0 0 !important;
+    font-size: 0.85rem !important;
+  }
+
+  .code-box--compact {
+    margin: 0.5rem 0 0;
+    max-width: none;
+  }
+
+  .code-box--compact pre {
+    padding: 1rem 1.25rem;
+  }
+
+  .code-box--compact code {
+    font-size: 0.84rem;
+  }
+
   /* ---- Footer ---- */
   .spindle-footer {
     margin-top: 5rem;
@@ -622,6 +866,11 @@ open build/Spindle.app</code></pre>
 
     .feature-spotlight--reverse .spotlight-media {
       order: 2;
+    }
+
+    .install-steps,
+    .gatekeeper-methods {
+      grid-template-columns: 1fr;
     }
   }
 </style>

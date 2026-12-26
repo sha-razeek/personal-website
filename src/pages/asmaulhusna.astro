@@ -1,762 +1,714 @@
 ---
+import NextLayout from '../layouts/NextLayout.astro';
 import { asmaulhusna } from '../data/asmaulhusna';
+
+const tones = ['mint', 'cream', 'wash'] as const;
+const total = asmaulhusna.length;
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Asma-ul-Husna | The 99 Names of Allah</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@400;500;600;700&family=Figtree:wght@300;400;500&display=swap');
+<NextLayout
+  title="Asma-ul-Husna"
+  description="The 99 Names of Allah — a calm horizontal gallery for reflection and contemplation."
+  hideFooter={true}
+>
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap"
+  />
 
-        :root {
-            --font-arabic: 'Amiri', serif;
-            --font-display: 'Cinzel', serif;
-            --font-body: 'Figtree', sans-serif;
-            
-            --color-gold: #d4af37;
-            --color-gold-light: #f3e5ab;
-            --color-cream: #f9f6f0;
-            --color-bg-overlay: rgba(10, 10, 12, 0.4);
-            --color-glass: rgba(20, 20, 25, 0.35);
-            --color-glass-border: rgba(212, 175, 55, 0.15);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: var(--font-body);
-            background: #050508;
-            color: var(--color-cream);
-            overflow: hidden;
-            height: 100vh;
-            width: 100vw;
-            user-select: none;
-        }
-
-        /* Screen-filling Backdrop Video */
-        .video-background {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2;
-            overflow: hidden;
-        }
-
-        .video-background video {
-            min-width: 100%;
-            min-height: 100%;
-            width: auto;
-            height: auto;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            object-fit: cover;
-        }
-
-        /* Ambient overlays */
-        .overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at center, transparent 30%, rgba(0, 0, 0, 0.5) 100%), var(--color-bg-overlay);
-            z-index: -1;
-        }
-
-        /* Main Page Layout */
-        .container {
-            position: relative;
-            z-index: 10;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-        }
-
-        /* Name Display Card */
-        .name-card {
-            max-width: 750px;
-            width: 100%;
-            text-align: center;
-            padding: 3rem;
-            border-radius: 24px;
-            background: var(--color-glass);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--color-glass-border);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-        }
-
-        .counter {
-            font-family: var(--font-display);
-            font-size: 0.85rem;
-            color: var(--color-gold);
-            letter-spacing: 0.3em;
-            margin-bottom: 1.5rem;
-            opacity: 0.8;
-            font-weight: 500;
-        }
-
-        .arabic-text {
-            font-family: var(--font-arabic);
-            font-size: 6.5rem;
-            font-weight: 700;
-            line-height: 1.2;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, #ffffff 40%, var(--color-gold-light) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
-            direction: rtl;
-        }
-
-        .transliteration-text {
-            font-family: var(--font-display);
-            font-size: 2.2rem;
-            font-weight: 500;
-            letter-spacing: 0.1em;
-            color: var(--color-cream);
-            margin-bottom: 0.5rem;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
-        }
-
-        .translation-text {
-            font-family: var(--font-display);
-            font-size: 1.1rem;
-            font-weight: 400;
-            color: var(--color-gold-light);
-            opacity: 0.9;
-            margin-bottom: 2rem;
-            letter-spacing: 0.05em;
-        }
-
-        .divider {
-            width: 80px;
-            height: 1px;
-            background: linear-gradient(to right, transparent, var(--color-gold), transparent);
-            margin-bottom: 2rem;
-        }
-
-        .explanation-text {
-            font-family: var(--font-body);
-            font-size: 1.05rem;
-            line-height: 1.7;
-            font-weight: 300;
-            color: rgba(249, 246, 240, 0.85);
-            max-width: 620px;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
-        }
-
-        /* Navigation Controls */
-        .controls-overlay {
-            position: absolute;
-            bottom: 2.5rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1rem;
-            z-index: 20;
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
-
-        body:hover .controls-overlay,
-        body:focus-within .controls-overlay {
-            opacity: 1;
-        }
-
-        .control-buttons {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            background: rgba(10, 10, 12, 0.6);
-            padding: 0.6rem 1.5rem;
-            border-radius: 30px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-        }
-
-        .control-btn {
-            background: none;
-            border: none;
-            color: var(--color-cream);
-            cursor: pointer;
-            padding: 0.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s ease;
-            opacity: 0.7;
-        }
-
-        .control-btn:hover {
-            opacity: 1;
-            color: var(--color-gold);
-            transform: scale(1.08);
-        }
-
-        .control-btn:active {
-            transform: scale(0.95);
-        }
-
-        .play-pause {
-            background: rgba(212, 175, 55, 0.2);
-            border-radius: 50%;
-            padding: 0.75rem;
-            border: 1px solid rgba(212, 175, 55, 0.4);
-        }
-
-        .play-pause:hover {
-            background: rgba(212, 175, 55, 0.3);
-        }
-
-        /* Progress Bar (Visual representation of 10s timer) */
-        .progress-container {
-            width: 140px;
-            height: 2px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 1px;
-            overflow: hidden;
-        }
-
-        .progress-bar {
-            height: 100%;
-            width: 0%;
-            background: var(--color-gold);
-            transition: width 0.1s linear;
-        }
-
-        /* Top Title */
-        .page-title {
-            position: absolute;
-            top: 2.5rem;
-            left: 3rem;
-            font-family: var(--font-display);
-            font-size: 0.9rem;
-            letter-spacing: 0.4em;
-            opacity: 0.6;
-            font-weight: 500;
-            text-transform: uppercase;
-        }
-
-        /* Back Link */
-        .back-link {
-            position: fixed;
-            bottom: 2.5rem;
-            left: 2.5rem;
-            color: var(--color-cream);
-            text-decoration: none;
-            font-family: var(--font-display);
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            opacity: 0.4;
-            transition: all 0.3s;
-            z-index: 20;
-        }
-
-        .back-link:hover {
-            opacity: 0.9;
-            color: var(--color-gold);
-            transform: translateX(3px);
-        }
-
-        /* Index selector trigger button */
-        .list-trigger {
-            position: fixed;
-            bottom: 2.5rem;
-            right: 2.5rem;
-            color: var(--color-cream);
-            background: none;
-            border: none;
-            font-family: var(--font-display);
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            opacity: 0.4;
-            cursor: pointer;
-            transition: all 0.3s;
-            z-index: 20;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .list-trigger:hover {
-            opacity: 0.9;
-            color: var(--color-gold);
-        }
-
-        /* Modal Drawer */
-        .modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(5, 5, 8, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            z-index: 100;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.5s ease;
-            padding: 3rem;
-        }
-
-        .modal.active {
-            opacity: 1;
-            pointer-events: all;
-        }
-
-        .modal-content {
-            max-width: 1000px;
-            width: 100%;
-            max-height: 80vh;
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-            padding-bottom: 1rem;
-        }
-
-        .modal-title {
-            font-family: var(--font-display);
-            font-size: 1.5rem;
-            color: var(--color-gold);
-            letter-spacing: 0.1em;
-        }
-
-        .close-btn {
-            background: none;
-            border: none;
-            color: var(--color-cream);
-            cursor: pointer;
-            font-size: 1.5rem;
-            opacity: 0.6;
-            transition: opacity 0.2s;
-        }
-
-        .close-btn:hover {
-            opacity: 1;
-            color: var(--color-gold);
-        }
-
-        .names-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 1rem;
-            overflow-y: auto;
-            padding-right: 0.5rem;
-            scrollbar-width: thin;
-            scrollbar-color: var(--color-gold) transparent;
-        }
-
-        .names-grid::-webkit-scrollbar {
-            width: 4px;
-        }
-
-        .names-grid::-webkit-scrollbar-thumb {
-            background: var(--color-gold);
-            border-radius: 2px;
-        }
-
-        .grid-item {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 1rem;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 0.25rem;
-        }
-
-        .grid-item:hover {
-            background: rgba(212, 175, 55, 0.08);
-            border-color: rgba(212, 175, 55, 0.3);
-            transform: translateY(-2px);
-        }
-
-        .grid-item.active {
-            background: rgba(212, 175, 55, 0.15);
-            border-color: var(--color-gold);
-        }
-
-        .grid-arabic {
-            font-family: var(--font-arabic);
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: var(--color-cream);
-        }
-
-        .grid-english {
-            font-family: var(--font-display);
-            font-size: 0.85rem;
-            color: var(--color-gold);
-            text-align: center;
-        }
-
-        .grid-num {
-            font-family: var(--font-body);
-            font-size: 0.65rem;
-            opacity: 0.5;
-        }
-
-        /* Responsive adjustments */
-        @media (max-width: 768px) {
-            .name-card {
-                padding: 2rem;
-                max-width: 90%;
-            }
-
-            .arabic-text {
-                font-size: 4.5rem;
-            }
-
-            .transliteration-text {
-                font-size: 1.6rem;
-            }
-
-            .translation-text {
-                font-size: 0.95rem;
-                margin-bottom: 1.5rem;
-            }
-
-            .explanation-text {
-                font-size: 0.95rem;
-                line-height: 1.6;
-            }
-
-            .back-link, .list-trigger {
-                bottom: 1.5rem;
-            }
-            
-            .back-link { left: 1.5rem; }
-            .list-trigger { right: 1.5rem; }
-            .page-title { left: 2rem; top: 2rem; }
-        }
-    </style>
-</head>
-<body>
-    <div class="video-background">
-        <video autoplay muted loop playsinline>
-            <source src="/videos/asma-ul-husna-bg.mp4" type="video/mp4" />
-        </video>
-    </div>
-    <div class="overlay"></div>
-
-    <div class="page-title">Asma-ul-Husna</div>
-
-    <main class="container">
-        <div id="name-display" class="name-card">
-            <span id="counter" class="counter">01 / 99</span>
-            <h1 id="arabic" class="arabic-text">الرحمن</h1>
-            <h2 id="transliteration" class="transliteration-text">Ar-Rahman</h2>
-            <h3 id="translation" class="translation-text">The Entirely Merciful</h3>
-            <div class="divider"></div>
-            <p id="explanation" class="explanation-text">Focus on the vast, all-encompassing mercy of Allah that brings all of creation into existence.</p>
-        </div>
-
-        <!-- Float controls, visible on hover -->
-        <div class="controls-overlay">
-            <div class="control-buttons">
-                <button id="btn-prev" class="control-btn" title="Previous Name (Left Arrow)">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="19 20 9 12 19 4 19 20"></polygon>
-                        <line x1="5" y1="19" x2="5" y2="5"></line>
-                    </svg>
-                </button>
-                <button id="btn-play-pause" class="control-btn play-pause" title="Play/Pause (Spacebar)">
-                    <!-- Pause Icon -->
-                    <svg id="icon-pause" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="6" y="4" width="4" height="16"></rect>
-                        <rect x="14" y="4" width="4" height="16"></rect>
-                    </svg>
-                    <!-- Play Icon -->
-                    <svg id="icon-play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
-                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                    </svg>
-                </button>
-                <button id="btn-next" class="control-btn" title="Next Name (Right Arrow)">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="5 4 15 12 5 20 5 4"></polygon>
-                        <line x1="19" y1="5" x2="19" y2="19"></line>
-                    </svg>
-                </button>
-            </div>
-            <div class="progress-container">
-                <div id="progress" class="progress-bar"></div>
-            </div>
-        </div>
-    </main>
-
-    <a href="/" class="back-link">← Return to Orbit</a>
-
-    <button id="btn-list" class="list-trigger">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="8" y1="6" x2="21" y2="6"></line>
-            <line x1="8" y1="12" x2="21" y2="12"></line>
-            <line x1="8" y1="18" x2="21" y2="18"></line>
-            <line x1="3" y1="6" x2="3.01" y2="6"></line>
-            <line x1="3" y1="12" x2="3.01" y2="12"></line>
-            <line x1="3" y1="18" x2="3.01" y2="18"></line>
-        </svg>
-        Explore Names
-    </button>
-
-    <!-- Modal Drawer for all 99 names -->
-    <div id="list-modal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 class="modal-title">99 Names of Allah</h2>
-                <button id="btn-close-modal" class="close-btn" title="Close modal">&times;</button>
-            </div>
-            <div id="names-grid" class="names-grid">
-                <!-- Javascript will populate -->
-            </div>
-        </div>
+  <section
+    class="ah-stage"
+    aria-roledescription="carousel"
+    aria-label="Asma-ul-Husna — The 99 Names of Allah"
+  >
+    <div class="ah-head">
+      <h1 class="ah-title">Asma-ul-Husna</h1>
+      <p class="ah-hint" aria-hidden="true">Use ← / → arrow keys or swipe to glide</p>
     </div>
 
-    <script define:vars={{ asmaulhusna }}>
-        let currentIndex = 0;
-        let isPlaying = true;
-        let displayTimeout = null;
-        let progressInterval = null;
-        let progressValue = 0;
-        
-        const DISPLAY_DURATION = 15000; // 15 seconds display time
-        const INTERVAL_STEP = 100; // 100ms updates
-        const FADE_OUT_DURATION = 1000; // 1s transition in css
+    <!-- Horizontal Carousel Track -->
+    <div
+      class="ah-track"
+      id="ah-track"
+      tabindex="0"
+      role="group"
+      aria-label="99 Names of Allah slides"
+    >
+      {asmaulhusna.map((item, idx) => {
+        const tone = tones[idx % tones.length];
+        const num = String(item.id).padStart(2, '0');
+        return (
+          <article
+            class={`ah-card ah-card--${tone} ${idx === 0 ? 'is-active' : ''}`}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${item.id} of ${total}: ${item.transliteration}`}
+            data-slide-index={idx}
+          >
+            <div class="ah-card-top">
+              <span class="ah-card-num">{num} / {total}</span>
+            </div>
 
-        const card = document.getElementById('name-display');
-        const counterEl = document.getElementById('counter');
-        const arabicEl = document.getElementById('arabic');
-        const transliterationEl = document.getElementById('transliteration');
-        const translationEl = document.getElementById('translation');
-        const explanationEl = document.getElementById('explanation');
+            <div class="ah-card-body">
+              <p class="ah-arabic" lang="ar" dir="rtl">{item.arabic}</p>
+              <h2 class="ah-translit">{item.transliteration}</h2>
+              <p class="ah-meaning">{item.translation}</p>
+              <div class="ah-divider" aria-hidden="true"></div>
+              <p class="ah-explanation">{item.explanation}</p>
+            </div>
+          </article>
+        );
+      })}
+    </div>
 
-        const btnPrev = document.getElementById('btn-prev');
-        const btnNext = document.getElementById('btn-next');
-        const btnPlayPause = document.getElementById('btn-play-pause');
-        const iconPlay = document.getElementById('icon-play');
-        const iconPause = document.getElementById('icon-pause');
-        const progressBar = document.getElementById('progress');
+    <p class="ah-sr-only" id="ah-status" role="status" aria-live="polite"></p>
 
-        const btnList = document.getElementById('btn-list');
-        const listModal = document.getElementById('list-modal');
-        const btnCloseModal = document.getElementById('btn-close-modal');
-        const namesGrid = document.getElementById('names-grid');
+    <!-- Bottom Architectural Scrubber Rail -->
+    <nav class="ah-rail" aria-label="Name navigation controls">
+      <div class="ah-rail-progress" aria-hidden="true">
+        <div class="ah-rail-fill" id="ah-rail-fill"></div>
+      </div>
 
-        // Initialize display with index 0
-        updateDisplay(0);
-        resetTimer();
+      <div class="ah-rail-inner">
+        <div class="ah-rail-current">
+          <span class="ah-rail-count" id="ah-rail-count">01 / {total}</span>
+          <span class="ah-rail-name" id="ah-rail-name">{asmaulhusna[0].transliteration}</span>
+        </div>
 
-        // Core display update
-        function updateDisplay(index) {
-            currentIndex = index;
-            const name = asmaulhusna[currentIndex];
-            
-            // Pad ID to two digits
-            const displayId = String(name.id).padStart(2, '0');
-            
-            counterEl.textContent = `${displayId} / 99`;
-            arabicEl.textContent = name.arabic;
-            transliterationEl.textContent = name.transliteration;
-            translationEl.textContent = name.translation;
-            explanationEl.textContent = name.explanation;
+        <div class="ah-rail-controls">
+          <button
+            type="button"
+            class="ah-step-btn"
+            id="ah-prev"
+            aria-label="Previous name"
+            title="Previous name (Left Arrow)"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            class="ah-step-btn ah-play-btn"
+            id="ah-play-toggle"
+            aria-label="Pause auto-advance"
+            aria-pressed="true"
+            title="Play or pause auto-advance (Space)"
+          >
+            <span id="ah-play-label">Pause</span>
+          </button>
+          <button
+            type="button"
+            class="ah-step-btn"
+            id="ah-next"
+            aria-label="Next name"
+            title="Next name (Right Arrow)"
+          >
+            →
+          </button>
+        </div>
 
-            // Update modal active state
-            document.querySelectorAll('.grid-item').forEach((item, idx) => {
-                item.classList.toggle('active', idx === currentIndex);
-            });
-        }
+        <button type="button" class="mc-btn mc-btn--sm ah-index-btn" id="ah-open-index">
+          All 99 Names
+        </button>
+      </div>
+    </nav>
+  </section>
 
-        function triggerNext() {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(10px)';
-            
-            setTimeout(() => {
-                const nextIndex = (currentIndex + 1) % asmaulhusna.length;
-                updateDisplay(nextIndex);
-                card.style.opacity = '1';
-                card.style.transform = 'translateY(0)';
-                resetTimer();
-            }, FADE_OUT_DURATION);
-        }
+  <!-- Native <dialog> Index of all 99 Names -->
+  <dialog id="ah-dialog" class="mc-dialog mc-dialog--wide" aria-labelledby="ah-dialog-title">
+    <div class="mc-dialog-head">
+      <div>
+        <h2 id="ah-dialog-title">Asma-ul-Husna · 99 Names</h2>
+      </div>
+      <button type="button" class="mc-dialog-close" id="ah-close-dialog" aria-label="Close names index">×</button>
+    </div>
+    <div class="mc-dialog-body">
+      <div class="ah-index-grid" id="ah-index-grid">
+        {asmaulhusna.map((item, idx) => (
+          <button
+            type="button"
+            class={`ah-index-item ${idx === 0 ? 'is-active' : ''}`}
+            data-jump-slide={idx}
+            aria-current={idx === 0 ? 'true' : undefined}
+          >
+            <span class="ah-index-num">{String(item.id).padStart(2, '0')}</span>
+            <span class="ah-index-ar" lang="ar" dir="rtl">{item.arabic}</span>
+            <span class="ah-index-en">{item.transliteration}</span>
+            <span class="ah-index-tr">{item.translation}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </dialog>
+</NextLayout>
 
-        function triggerPrev() {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(-10px)';
-            
-            setTimeout(() => {
-                const prevIndex = (currentIndex - 1 + asmaulhusna.length) % asmaulhusna.length;
-                updateDisplay(prevIndex);
-                card.style.opacity = '1';
-                card.style.transform = 'translateY(0)';
-                resetTimer();
-            }, FADE_OUT_DURATION);
-        }
+<style>
+  .ah-stage {
+    height: 100dvh;
+    padding-top: var(--mc-header-h);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background:
+      radial-gradient(60% 50% at 80% 15%, rgba(123, 184, 154, 0.16), transparent 72%),
+      radial-gradient(45% 45% at 15% 85%, rgba(236, 198, 97, 0.12), transparent 72%),
+      var(--mc-canvas);
+  }
 
-        function jumpToName(index) {
-            card.style.opacity = '0';
-            card.style.transform = 'scale(0.95)';
-            
-            setTimeout(() => {
-                updateDisplay(index);
-                card.style.opacity = '1';
-                card.style.transform = 'scale(1)';
-                resetTimer();
-            }, FADE_OUT_DURATION);
-        }
+  .ah-head {
+    max-width: 1440px;
+    width: 100%;
+    margin-inline: auto;
+    padding: clamp(1rem, 2.2vh, 1.5rem) clamp(1.25rem, 3vw, 2.25rem) 0.25rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-shrink: 0;
+  }
 
-        // Timer & Progress management
-        function resetTimer() {
-            clearInterval(progressInterval);
-            clearTimeout(displayTimeout);
-            
-            progressValue = 0;
-            progressBar.style.width = '0%';
+  .ah-title {
+    font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+    font-weight: 800;
+    color: var(--mc-ink);
+  }
 
-            if (!isPlaying) return;
+  .ah-hint {
+    font-family: var(--mc-font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mc-ink-muted);
+  }
 
-            // Start progress bar timer
-            progressInterval = setInterval(() => {
-                progressValue += (INTERVAL_STEP / DISPLAY_DURATION) * 100;
-                progressBar.style.width = Math.min(progressValue, 100) + '%';
-            }, INTERVAL_STEP);
+  /* ---- Horizontal Scroll-Snap Carousel Track ---- */
+  .ah-track {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.2vw, 2rem);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    touch-action: manipulation;
+    scrollbar-width: none;
+    --ah-card-w: clamp(300px, 52vw, 560px);
+    padding-inline: calc(50vw - var(--ah-card-w) / 2);
+    padding-block: clamp(0.75rem, 2vh, 1.5rem);
+    outline: none;
+  }
 
-            // Wait for display duration then start fade-out
-            displayTimeout = setTimeout(() => {
-                triggerNext();
-            }, DISPLAY_DURATION);
-        }
+  .ah-track::-webkit-scrollbar {
+    display: none;
+  }
 
-        function togglePlay() {
-            isPlaying = !isPlaying;
-            if (isPlaying) {
-                iconPause.style.display = 'block';
-                iconPlay.style.display = 'none';
-                resetTimer();
-            } else {
-                iconPause.style.display = 'none';
-                iconPlay.style.display = 'block';
-                clearInterval(progressInterval);
-                clearTimeout(displayTimeout);
-                progressBar.style.width = '0%';
-            }
-        }
+  @media (prefers-reduced-motion: no-preference) {
+    .ah-track {
+      scroll-behavior: smooth;
+    }
+  }
 
-        // Event listeners for controls
-        btnPlayPause.addEventListener('click', togglePlay);
-        btnNext.addEventListener('click', () => {
-            if (isPlaying) {
-                triggerNext();
-            } else {
-                const nextIndex = (currentIndex + 1) % asmaulhusna.length;
-                updateDisplay(nextIndex);
-            }
+  /* ---- Individual Matte-Clay Name Cards ---- */
+  .ah-card {
+    flex: 0 0 var(--ah-card-w);
+    height: min(86%, 540px);
+    min-height: 380px;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    border-radius: var(--mc-radius-lg);
+    border: 1px solid var(--mc-line);
+    box-shadow: var(--mc-shadow-soft);
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.35rem, 3vh, 2.25rem) clamp(1.5rem, 3vw, 2.75rem);
+    text-align: center;
+    cursor: pointer;
+    opacity: 0.56;
+    scale: 0.94;
+    transition:
+      opacity 360ms var(--mc-ease),
+      scale 360ms var(--mc-ease),
+      box-shadow 360ms var(--mc-ease),
+      border-color 360ms var(--mc-ease);
+  }
+
+  .ah-card--mint { background: #EEF6F1; }
+  .ah-card--cream { background: #F8F4E8; }
+  .ah-card--wash { background: #FFFFFF; }
+
+  .ah-card.is-active {
+    opacity: 1;
+    scale: 1;
+    border-color: var(--mc-line-strong);
+    box-shadow: var(--mc-shadow-lift);
+    cursor: default;
+  }
+
+  .ah-card-top {
+    display: flex;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .ah-card-num {
+    font-family: var(--mc-font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mc-ink-muted);
+  }
+
+  .ah-card-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+
+  .ah-arabic {
+    font-family: 'Amiri', serif;
+    font-size: clamp(3.6rem, 2.5rem + 3.4vw, 5.6rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--mc-ink);
+    margin: 0.2rem 0 0.15rem;
+  }
+
+  .ah-translit {
+    font-family: var(--mc-font-display);
+    font-size: clamp(1.55rem, 1.2rem + 1vw, 2.15rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--mc-ink);
+  }
+
+  .ah-meaning {
+    font-family: var(--mc-font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #2f6f52;
+  }
+
+  .ah-divider {
+    width: 56px;
+    height: 2px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--mc-mint), var(--mc-butter), var(--mc-coral));
+    margin: 0.75rem 0;
+  }
+
+  .ah-explanation {
+    font-size: clamp(0.95rem, 0.9rem + 0.22vw, 1.08rem);
+    line-height: 1.62;
+    color: var(--mc-ink-muted);
+    max-width: 30rem;
+  }
+
+  .ah-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ---- Bottom Scrubber Rail ---- */
+  .ah-rail {
+    flex-shrink: 0;
+    border-top: 1px solid var(--mc-line);
+    background: rgba(251, 251, 248, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .ah-rail-progress {
+    height: 2.5px;
+    background: var(--mc-line);
+    overflow: hidden;
+  }
+
+  .ah-rail-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--mc-mint), var(--mc-pistachio), var(--mc-butter), var(--mc-coral));
+    transform-origin: left center;
+    transform: scaleX(0.01);
+    transition: transform 240ms var(--mc-ease);
+  }
+
+  .ah-rail-inner {
+    max-width: 1440px;
+    margin-inline: auto;
+    padding: 0.6rem clamp(1rem, 3vw, 2.25rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .ah-rail-current {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+
+  .ah-rail-count {
+    font-family: var(--mc-font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--mc-ink-muted);
+    white-space: nowrap;
+  }
+
+  .ah-rail-name {
+    font-family: var(--mc-font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--mc-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ah-rail-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .ah-step-btn {
+    min-width: 36px;
+    height: 36px;
+    padding-inline: 0.65rem;
+    border-radius: 8px;
+    border: 1px solid var(--mc-line-strong);
+    background: var(--mc-surface);
+    color: var(--mc-ink);
+    font-size: 0.95rem;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color var(--mc-t-fast), color var(--mc-t-fast), border-color var(--mc-t-fast);
+  }
+
+  .ah-step-btn:hover {
+    background: var(--mc-ink);
+    color: var(--mc-ink-on-dark);
+    border-color: var(--mc-ink);
+  }
+
+  .ah-play-btn {
+    font-family: var(--mc-font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding-inline: 0.9rem;
+  }
+
+  .ah-play-btn[aria-pressed="true"] {
+    background: var(--mc-wash);
+    border-color: var(--mc-mint);
+  }
+
+  /* ---- 99 Names Index Dialog ---- */
+  .ah-index-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .ah-index-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.95rem 0.75rem;
+    border-radius: var(--mc-radius-sm);
+    border: 1px solid var(--mc-line);
+    background: var(--mc-surface);
+    color: var(--mc-ink);
+    cursor: pointer;
+    text-align: center;
+    transition: transform var(--mc-t-fast), border-color var(--mc-t-fast), background-color var(--mc-t-fast);
+  }
+
+  .ah-index-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--mc-line-strong);
+    background: var(--mc-wash);
+  }
+
+  .ah-index-item.is-active {
+    border-color: var(--mc-coral);
+    border-width: 2px;
+    background: #EEF6F1;
+  }
+
+  .ah-index-num {
+    font-family: var(--mc-font-mono);
+    font-size: 0.66rem;
+    color: var(--mc-ink-muted);
+  }
+
+  .ah-index-ar {
+    font-family: 'Amiri', serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--mc-ink);
+  }
+
+  .ah-index-en {
+    font-family: var(--mc-font-display);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--mc-ink);
+  }
+
+  .ah-index-tr {
+    font-size: 0.76rem;
+    color: var(--mc-ink-muted);
+    line-height: 1.3;
+  }
+
+  @media (max-width: 720px) {
+    .ah-hint {
+      display: none;
+    }
+
+    .ah-track {
+      --ah-card-w: min(84vw, 360px);
+    }
+
+    .ah-card {
+      height: min(82%, 470px);
+      min-height: 340px;
+    }
+
+    .ah-rail-name {
+      display: none;
+    }
+
+    .ah-index-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+
+<script define:vars={{ asmaulhusna }}>
+  const track = document.getElementById('ah-track');
+  const cards = Array.from(document.querySelectorAll('[data-slide-index]'));
+  const statusEl = document.getElementById('ah-status');
+  const fillEl = document.getElementById('ah-rail-fill');
+  const countEl = document.getElementById('ah-rail-count');
+  const nameEl = document.getElementById('ah-rail-name');
+  const prevBtn = document.getElementById('ah-prev');
+  const nextBtn = document.getElementById('ah-next');
+  const playBtn = document.getElementById('ah-play-toggle');
+  const playLabel = document.getElementById('ah-play-label');
+  const dialog = document.getElementById('ah-dialog');
+  const openIndexBtn = document.getElementById('ah-open-index');
+  const closeDialogBtn = document.getElementById('ah-close-dialog');
+  const indexBtns = Array.from(document.querySelectorAll('[data-jump-slide]'));
+
+  const total = cards.length;
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const AUTO_MS = 12000;
+
+  let currentIndex = 0;
+  let lastAnnounced = 0;
+  let pendingTarget = null;
+  let isPlaying = true;
+  let autoTimer = null;
+  let scrollRaf = null;
+  let settleTimer = null;
+
+  const getNearestIndex = () => {
+    if (!track || total === 0) return 0;
+    const center = track.scrollLeft + track.clientWidth / 2;
+    let best = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < total; i++) {
+      const card = cards[i];
+      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+      const dist = Math.abs(cardCenter - center);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = i;
+      }
+    }
+    return best;
+  };
+
+  const syncUI = (idx, announce = false) => {
+    const clamped = Math.max(0, Math.min(total - 1, idx));
+    currentIndex = clamped;
+    const item = asmaulhusna[clamped];
+
+    cards.forEach((c, i) => c.classList.toggle('is-active', i === clamped));
+    indexBtns.forEach((b, i) => {
+      const active = i === clamped;
+      b.classList.toggle('is-active', active);
+      if (active) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    });
+
+    const num = String(item.id).padStart(2, '0');
+    if (countEl) countEl.textContent = `${num} / ${total}`;
+    if (nameEl) nameEl.textContent = item.transliteration;
+    if (fillEl) fillEl.style.transform = `scaleX(${((clamped + 1) / total).toFixed(4)})`;
+
+    if (announce && clamped !== lastAnnounced && statusEl) {
+      lastAnnounced = clamped;
+      statusEl.textContent = `${item.id} of ${total}: ${item.transliteration}, ${item.translation}`;
+    }
+  };
+
+  const scrollToIndex = (idx, instant = false) => {
+    if (!track || total === 0) return;
+    const target = ((idx % total) + total) % total;
+    pendingTarget = target;
+    syncUI(target, false);
+
+    const card = cards[target];
+    const targetLeft = card.offsetLeft + card.offsetWidth / 2 - track.clientWidth / 2;
+    track.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: instant || reducedMotionQuery.matches ? 'auto' : 'smooth',
+    });
+
+    resetAutoTimer();
+  };
+
+  const step = (delta) => {
+    const base = pendingTarget !== null ? pendingTarget : currentIndex;
+    scrollToIndex(base + delta);
+  };
+
+  const handleSettle = () => {
+    const settled = getNearestIndex();
+    pendingTarget = null;
+    syncUI(settled, true);
+  };
+
+  const resetAutoTimer = () => {
+    clearTimeout(autoTimer);
+    if (!isPlaying || dialog?.open) return;
+    autoTimer = setTimeout(() => {
+      step(1);
+    }, AUTO_MS);
+  };
+
+  const setPlaying = (next) => {
+    isPlaying = next;
+    playBtn?.setAttribute('aria-pressed', String(isPlaying));
+    playBtn?.setAttribute('aria-label', isPlaying ? 'Pause auto-advance' : 'Start auto-advance');
+    if (playLabel) playLabel.textContent = isPlaying ? 'Pause' : 'Play';
+    if (isPlaying) resetAutoTimer();
+    else clearTimeout(autoTimer);
+  };
+
+  // Scroll tracking (rAF-throttled live updates; settle via scrollend or debounced scroll)
+  const supportsScrollEnd = 'onscrollend' in window;
+  track?.addEventListener(
+    'scroll',
+    () => {
+      if (pendingTarget === null && !scrollRaf) {
+        scrollRaf = requestAnimationFrame(() => {
+          scrollRaf = null;
+          const nearest = getNearestIndex();
+          if (nearest !== currentIndex) syncUI(nearest, false);
         });
-        btnPrev.addEventListener('click', () => {
-            if (isPlaying) {
-                triggerPrev();
-            } else {
-                const prevIndex = (currentIndex - 1 + asmaulhusna.length) % asmaulhusna.length;
-                updateDisplay(prevIndex);
-            }
-        });
+      }
+      if (!supportsScrollEnd) {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(handleSettle, 140);
+      }
+    },
+    { passive: true }
+  );
 
-        // Key listeners
-        window.addEventListener('keydown', (e) => {
-            if (listModal.classList.contains('active')) return;
+  if (supportsScrollEnd) {
+    track?.addEventListener('scrollend', handleSettle, { passive: true });
+  }
 
-            if (e.code === 'Space') {
-                e.preventDefault();
-                togglePlay();
-            } else if (e.code === 'ArrowRight') {
-                e.preventDefault();
-                if (isPlaying) {
-                    triggerNext();
-                } else {
-                    updateDisplay((currentIndex + 1) % asmaulhusna.length);
-                }
-            } else if (e.code === 'ArrowLeft') {
-                e.preventDefault();
-                if (isPlaying) {
-                    triggerPrev();
-                } else {
-                    updateDisplay((currentIndex - 1 + asmaulhusna.length) % asmaulhusna.length);
-                }
-            }
-        });
+  // Click peeking neighbor card to center it
+  cards.forEach((card, i) => {
+    card.addEventListener('click', () => {
+      if (i !== currentIndex) scrollToIndex(i);
+    });
+  });
 
-        // Populate and handle modal list
-        function initModal() {
-            namesGrid.innerHTML = asmaulhusna.map((name, index) => `
-                <div class="grid-item ${index === currentIndex ? 'active' : ''}" data-index="${index}">
-                    <span class="grid-num">${String(name.id).padStart(2, '0')}</span>
-                    <span class="grid-arabic">${name.arabic}</span>
-                    <span class="grid-english">${name.transliteration}</span>
-                </div>
-            `).join('');
+  // Button controls
+  prevBtn?.addEventListener('click', () => step(-1));
+  nextBtn?.addEventListener('click', () => step(1));
+  playBtn?.addEventListener('click', () => setPlaying(!isPlaying));
 
-            // Click listener for grid items
-            namesGrid.querySelectorAll('.grid-item').forEach(item => {
-                item.addEventListener('click', () => {
-                    const targetIndex = parseInt(item.getAttribute('data-index'), 10);
-                    jumpToName(targetIndex);
-                    listModal.classList.remove('active');
-                });
-            });
-        }
+  // Keyboard navigation: Right Arrow slides cards left to next; Left Arrow slides right to previous
+  window.addEventListener('keydown', (e) => {
+    if (dialog?.open) return;
+    const tag = e.target?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
 
-        initModal();
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      step(1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      step(-1);
+    } else if (e.code === 'Space' && tag !== 'BUTTON' && tag !== 'A') {
+      e.preventDefault();
+      setPlaying(!isPlaying);
+    }
+  });
 
-        btnList.addEventListener('click', () => {
-            listModal.classList.add('active');
-        });
+  // Native <dialog> 99-names index
+  openIndexBtn?.addEventListener('click', () => {
+    clearTimeout(autoTimer);
+    dialog?.showModal();
+    const activeItem = dialog?.querySelector('.ah-index-item.is-active');
+    activeItem?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  });
 
-        btnCloseModal.addEventListener('click', () => {
-            listModal.classList.remove('active');
-        });
+  closeDialogBtn?.addEventListener('click', () => {
+    dialog?.close();
+    resetAutoTimer();
+  });
 
-        listModal.addEventListener('click', (e) => {
-            if (e.target === listModal) {
-                listModal.classList.remove('active');
-            }
-        });
-    </script>
-</body>
-</html>
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) {
+      dialog.close();
+      resetAutoTimer();
+    }
+  });
+
+  dialog?.addEventListener('close', () => {
+    resetAutoTimer();
+  });
+
+  indexBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.jumpSlide ?? '0');
+      dialog?.close();
+      scrollToIndex(idx);
+    });
+  });
+
+  // Initial sync (silent) & start auto-advance
+  syncUI(0, false);
+  scrollToIndex(0, true);
+</script>

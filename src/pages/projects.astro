@@ -36,10 +36,11 @@ const works = [
 ];
 
 const spindleShots = [
-  { id: 'vinyl-drawer', label: '3D Vinyl Drawer', src: '/images/spindle/vinyl-drawer.webp', caption: 'Perspective-tilted album sleeves that feel physical and effortless to browse.' },
-  { id: 'albums-grid', label: 'Albums Grid', src: '/images/spindle/albums-grid.webp', caption: 'Clean artwork-first grid reading straight from your local Apple Music Library.' },
-  { id: 'now-playing', label: 'Now Playing', src: '/images/spindle/now-playing.webp', caption: 'Spinning LP playback paired with a high-resolution RMS waveform spectrogram seeker.' },
-  { id: 'app-icon', label: 'App Icon', src: '/images/spindle/app-icon.webp', caption: 'Custom turntable icon crafted for macOS docks.' },
+  { id: 'vinyl-drawer', label: 'Vinyl Drawer', src: '/images/spindle/vinyl-drawer.webp', caption: 'Die-cut album jacket with spinning pearlescent LP, tonearm playback, and vertical Vinyl Drawer browsing.' },
+  { id: 'shelf-view', label: 'Shelf View', src: '/images/spindle/shelf-view.webp', caption: 'Tactile horizontal spine shelf with A–Z quick jump and live vinyl playback above.' },
+  { id: 'record-wall', label: 'Record Wall', src: '/images/spindle/record-wall.webp', caption: 'Focused horizontal album cover carousel for effortless visual crate digging.' },
+  { id: 'library-sidebar', label: 'Library Sidebar', src: '/images/spindle/library-sidebar.webp', caption: 'Translucent macOS sidebar for playlists, perspectives, and live Apple Music Library sync.' },
+  { id: 'albums-grid', label: 'Albums Grid', src: '/images/spindle/albums-grid.webp', caption: 'Edge-to-edge artwork grid reading directly from your local Apple Music Library.' },
 ];
 
 const worksJson = JSON.stringify(works);
@@ -286,7 +287,7 @@ const worksJson = JSON.stringify(works);
 
   .mc-spindle-thumbs {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 0.85rem;
   }
 
