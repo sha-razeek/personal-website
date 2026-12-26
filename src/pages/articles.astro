@@ -19,7 +19,7 @@ const rest = musicArticles.slice(1);
     <div class="mc-container">
       <h1 class="mc-rail-sr-title">Articles</h1>
       <p class="mc-page-lead">
-        Long-form writing on Indonesian dangdut, Japanese enka and city pop, Ruby, and building software with AI.
+        Long-form writing on Tanzanian Bongo Flava, Indonesian dangdut, Japanese enka and city pop, Ruby, and building software with AI.
       </p>
 
       <div class="mc-tabs mc-art-tabs" role="group" aria-label="Filter articles">
@@ -39,7 +39,15 @@ const rest = musicArticles.slice(1);
         data-topic={lead.genre === 'Tech' ? 'tech' : 'music'}
       >
         <div class="mc-lead-media">
-          {lead.heroImage && <img src={lead.heroImage} alt={lead.title} fetchpriority="high" decoding="async" />}
+          {lead.heroImage && (
+            <img
+              src={lead.heroImage}
+              alt={lead.title}
+              style={lead.slug === 'bongo-flava' ? 'object-position: 50% 62%;' : undefined}
+              fetchpriority="high"
+              decoding="async"
+            />
+          )}
         </div>
         <div class="mc-lead-body">
           <span class="mc-meta mc-meta--coral">{lead.genre} · {lead.date}</span>
@@ -80,7 +88,7 @@ const rest = musicArticles.slice(1);
       </div>
       <div class="mc-radio-copy">
         <h2 class="mc-section-title">Transistor Radio</h2>
-        <p>Pair your reading with live radio from Jakarta, Tokyo, London, and beyond.</p>
+        <p>Pair your reading with live radio from Dar es Salaam, Jakarta, Tokyo, London, and beyond.</p>
         <a href="/music/transistor" class="mc-btn mc-btn--solid">Launch Transistor →</a>
       </div>
     </div>

@@ -11,6 +11,16 @@ export interface MusicArticle {
 
 export const musicArticles: MusicArticle[] = [
   {
+    slug: 'bongo-flava',
+    title: 'Bongo Flava: My Unexpected Soundtrack of the Year',
+    excerpt: 'How a year-end YouTube recap revealed a surprising year of Tanzanian Bongo Flava, from Ali Kiba and Diamond Platnumz to Zuchu and Nandy.',
+    date: 'December 2026',
+    genre: 'Bongo Flava',
+    tags: ['Tanzania', 'East Africa', 'Pop', 'Culture'],
+    heroColor: 'linear-gradient(135deg, #7BB89A, #ECC661)',
+    heroImage: '/images/bongo-flava.webp',
+  },
+  {
     slug: 'dangdut',
     title: 'Dangdut: The People\'s Music of Indonesia',
     excerpt: 'A personal journey into Indonesia\'s most popular genre, a melting pot of global influences that feels eerily familiar, from its rhythmic core to its surprising linguistic links with Sinhala.',
